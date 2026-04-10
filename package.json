@@ -25,6 +25,7 @@
   "homepage": "https://github.com/rrc-sp2025-msaria/BED_Final_Project#readme",
   "devDependencies": {
     "@redocly/cli": "^2.26.0",
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
     "@types/morgan": "^1.9.10",
