@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import * as service from "../services/memberService";
-import { IdParam } from "../../../types/params";
+import { IdParam } from "../../../../types/params";
 
 export const createMember = async (req: Request, res: Response) => {
     try{
