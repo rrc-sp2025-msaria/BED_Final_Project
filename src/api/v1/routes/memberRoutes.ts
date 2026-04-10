@@ -5,7 +5,7 @@ const router = Router();
 
 router.post("/", controller.createMember);
 router.get("/", controller.getMembers);
-router.get("/:id", controller.getMemberById);
+router.get("/:id", controller.getMember);
 router.put("/:id", controller.updateMember);
 router.delete("/:id", controller.deleteMember);
 
