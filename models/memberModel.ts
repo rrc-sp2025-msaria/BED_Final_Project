@@ -3,5 +3,4 @@ export interface Member {
   name: string;
   email: string;
   role: "admin" | "leader" | "member";
-  createdAt: Date;
 }
