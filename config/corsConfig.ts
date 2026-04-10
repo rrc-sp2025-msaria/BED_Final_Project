@@ -3,9 +3,7 @@ import { CorsOptions } from "cors";
 
 export const getCorsOptions = (): CorsOptions => {
     const isDevelopment = process.env.NODE_ENV === "development";
-
     const allowedOrigins = process.env.ALLOWED_ORIGINS?.split(",") || [];
-
     if (isDevelopment) {
         return {
             origin: true,
