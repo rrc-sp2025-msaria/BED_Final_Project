@@ -3,15 +3,36 @@ import * as service from "../services/registrationService";
 import { IdParam } from "../../../types/params";
 
 export const register = async (req: Request, res: Response) => {
-  const result = await service.register(req.body);
-  res.status(201).json(result);
+    try{
+        const result = await service.register(req.body);
+        res.status(201).json(result);
+    } catch (error: any) {
+        console.error("Registration error:", error);
+        res.status(500).json({
+            message: error.message || "Internal server error",
+        });
+    }
 };
 
 export const getRegistrations = async (_: Request, res: Response) => {
-  res.json(await service.getRegistrations());
+    try{
+        res.json(await service.getRegistrations());
+    } catch (error: any) {
+        console.error("Get registrations error:", error);
+        res.status(500).json({
+            message: error.message || "Internal server error",
+        });
+    }
 };
 
 export const cancelRegistration = async (req: Request<IdParam>, res: Response) => {
-  await service.cancelRegistration(req.params.id);
-  res.status(204).send();
+    try{
+        await service.cancelRegistration(req.params.id);
+        res.status(204).send();
+    } catch (error: any) {
+        console.error("Registration cancellation error:", error);
+        res.status(500).json({
+            message: error.message || "Internal server error",
+        });
+    }
 };

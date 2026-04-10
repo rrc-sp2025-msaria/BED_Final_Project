@@ -29,7 +29,7 @@ export const getMember = async (req: Request<IdParam>, res: Response) => {
     try{
         res.json(await service.getMember(req.params.id));
     } catch (error: any) {
-        console.error("Get members error:", error);
+        console.error("Get member error:", error);
         res.status(500).json({
             message: error.message || "Internal server error",
         });
@@ -40,7 +40,7 @@ export const updateMember = async (req: Request<IdParam>, res: Response) => {
     try{
         res.json(await service.updateMember(req.params.id, req.body));
     } catch (error: any) {
-        console.error("Get members error:", error);
+        console.error("Update member error:", error);
         res.status(500).json({
             message: error.message || "Internal server error",
         });
@@ -52,7 +52,7 @@ export const deleteMember = async (req: Request<IdParam>, res: Response) => {
         await service.deleteMember(req.params.id);
         res.status(204).send();
     } catch (error: any) {
-        console.error("Get members error:", error);
+        console.error("Delete member error:", error);
         res.status(500).json({
             message: error.message || "Internal server error",
         });
