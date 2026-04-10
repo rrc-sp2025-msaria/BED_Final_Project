@@ -1,5 +1,5 @@
-import { db } from '../config/firebaseConfig';
-import { Registration } from '../models/registrationModel';
+import { db } from '../../../../config/firebaseConfig';
+import { Registration } from '../../../../models/registrationModel';
 
 const collection = db.collection('registrations');
 

@@ -1,13 +1,12 @@
-import { Router } from 'express';
-import { createMember, getMembers, getMemberById, updateMember, deleteMember } from '../controllers/memberController';
+import { Router } from "express";
+import * as controller from "../controllers/memberController";
 
 const router = Router();
 
-// CRUD routes
-router.post('/', createMember);
-router.get('/', getMembers);
-router.get('/:id', getMemberById);
-router.put('/:id', updateMember);
-router.delete('/:id', deleteMember);
+router.post("/", controller.createMember);
+router.get("/", controller.getMembers);
+router.get("/:id", controller.getMemberById);
+router.put("/:id", controller.updateMember);
+router.delete("/:id", controller.deleteMember);
 
 export default router;

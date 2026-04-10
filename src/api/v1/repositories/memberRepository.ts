@@ -1,5 +1,5 @@
 import admin from 'firebase-admin';
-import { Member } from '../models/memberModel';
+import { Member } from '../../../../models/memberModel';
 
 const db = admin.firestore();
 const membersCollection = db.collection('members');
