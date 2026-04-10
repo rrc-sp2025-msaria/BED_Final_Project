@@ -21,4 +21,13 @@ app.use("/api/v1/events", eventRoutes);
 app.use("/api/v1/members", memberRoutes);
 app.use("/api/v1/registrations", registrationRoutes);
 
+app.get("/api/v1/health", (req, res) => {
+    res.status(200).json({
+        status: "OK",
+        uptime: process.uptime(),
+        timestamp: new Date().toISOString(),
+        version: "1.0.0"
+    });
+});
+
 export default app;
