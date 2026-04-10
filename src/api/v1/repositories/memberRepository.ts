@@ -1,5 +1,5 @@
-import { db } from "config/firebaseConfig";
-import { Member } from "models/memberModel";
+import { db } from "../../../../config/firebaseConfig";
+import { Member } from "../../../../models/memberModel";
 
 const collection = db.collection("members");
 
