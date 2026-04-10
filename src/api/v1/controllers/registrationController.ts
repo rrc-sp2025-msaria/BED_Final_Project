@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import * as service from "../services/registrationService";
-import { IdParam } from "../../../../types/params";
+import { IdParam } from "../types/params";
 
 export const register = async (req: Request, res: Response) => {
     try{
@@ -14,7 +14,7 @@ export const register = async (req: Request, res: Response) => {
     }
 };
 
-export const getRegistrations = async (_: Request, res: Response) => {
+export const getRegistrations = async (req: Request, res: Response) => {
     try{
         res.json(await service.getRegistrations());
     } catch (error: any) {

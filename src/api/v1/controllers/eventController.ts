@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import * as service from "../services/eventService";
-import { IdParam } from "../../../../types/params";
+import { IdParam } from "../types/params";
 
 export const createEvent = async (req: Request, res: Response) => {
     try{

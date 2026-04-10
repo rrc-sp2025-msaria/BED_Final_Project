@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import * as service from "../services/memberService";
-import { IdParam } from "../../../../types/params";
+import { IdParam } from "../types/params";
 
 export const createMember = async (req: Request, res: Response) => {
     try{
@@ -14,7 +14,7 @@ export const createMember = async (req: Request, res: Response) => {
     }
 };
 
-export const getMembers = async (_: Request, res: Response) => {
+export const getMembers = async (req: Request, res: Response) => {
     try{
         res.json(await service.getMembers());
     } catch (error: any) {

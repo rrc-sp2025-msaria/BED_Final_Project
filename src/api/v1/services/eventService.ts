@@ -2,23 +2,23 @@ import * as repo from "../repositories/eventRepository";
 import { Event } from "models/eventModel";
 
 export const createEvent = async (data: Event) => {
-  return repo.createEvent(data);
+    return repo.createEvent(data);
 };
 
 export const getEvents = async () => {
-  return repo.getAllEvents();
+    return repo.getAllEvents();
 };
 
 export const getEvent = async (id: string) => {
-  const event = await repo.getEventById(id);
-  if (!event) throw new Error("Event not found");
-  return event;
+    const event = await repo.getEventById(id);
+    if (!event) throw new Error("Event not found");
+    return event;
 };
 
 export const updateEvent = async (id: string, data: Partial<Event>) => {
-  return repo.updateEvent(id, data);
+    return repo.updateEvent(id, data);
 };
 
 export const deleteEvent = async (id: string) => {
-  return repo.deleteEvent(id);
+    return repo.deleteEvent(id);
 };

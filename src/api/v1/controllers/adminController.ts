@@ -11,7 +11,6 @@ export const setCustomClaims = async (
   next: NextFunction
 ): Promise<void> => {
   const { uid, role } = req.body;
-
   try {
     // Basic validation
     if (!uid || !role) {
@@ -20,7 +19,6 @@ export const setCustomClaims = async (
       );
       return;
     }
-
     // Validate role
     if (!VALID_ROLES.includes(role)) {
       res.status(HTTP_STATUS.BAD_REQUEST).json(
@@ -28,10 +26,8 @@ export const setCustomClaims = async (
       );
       return;
     }
-
     // Set Firebase custom claims
-    await auth.setCustomUserClaims(uid, { role });
-
+    await auth.setCustomUserClaims(uid, { role })
     res.status(HTTP_STATUS.OK).json(
       successResponse(
         {},
