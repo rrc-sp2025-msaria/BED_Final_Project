@@ -1,14 +1,15 @@
 import { Request, Response } from "express";
 import * as service from "../services/eventService";
 import { IdParam } from "../types/params";
+import { HTTP_STATUS } from "constants/httpConstants";
 
 export const createEvent = async (req: Request, res: Response) => {
     try{
         const event = await service.createEvent(req.body);
-        res.status(201).json(event);
+        res.status(HTTP_STATUS.CREATED).json(event);
     } catch (error: any) {
         console.error("Create event error:", error);
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: error.message || "Internal server error",
         });
     }
@@ -20,7 +21,7 @@ export const getEvents = async (_: Request, res: Response) => {
         res.json(events);
     } catch (error: any) {
         console.error("Get events error:", error);
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: error.message || "Internal server error",
         });
     }
@@ -32,7 +33,7 @@ export const getEvent = async (req: Request<IdParam>, res: Response) => {
         res.json(event);
     } catch (error: any) {
         console.error("Get event error:", error);
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: error.message || "Internal server error",
         });
     }
@@ -44,7 +45,7 @@ export const updateEvent = async (req: Request<IdParam>, res: Response) => {
         res.json(event);
     } catch (error: any) {
         console.error("Update event error:", error);
-        res.status(500).json({
+        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
             message: error.message || "Internal server error",
         });
     }
