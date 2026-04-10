@@ -1,16 +1,17 @@
 import swaggerUi from "swagger-ui-express";
+import { Express } from "express";
+import { generateSwaggerSpec } from "./swaggerOptions";
 
-const doc = {
-  openapi: "3.0.0",
-  info: { title: "Church API", version: "1.0.0" },
-  paths: {
-    "/api/v1/events": {
-      get: { summary: "Get events" },
-      post: { summary: "Create event" }
-    }
-  }
+const setupSwagger = (app: Express): void => {
+    const specs = generateSwaggerSpec();
+
+    app.use(
+        "/api-docs",
+        swaggerUi.serve,
+        swaggerUi.setup(specs, {
+            explorer: true,
+        })
+    );
 };
 
-export const setupSwagger = (app: any) => {
-  app.use("/docs", swaggerUi.serve, swaggerUi.setup(doc));
-};
+export default setupSwagger;
