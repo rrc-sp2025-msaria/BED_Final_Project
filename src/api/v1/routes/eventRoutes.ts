@@ -1,12 +1,52 @@
-import { Router } from "express";
-import * as controller from "../controllers/eventController";
+import express from "express";
+import * as eventController from "../controllers/eventController";
+import { eventSchemas } from "../validation/eventSchemas";
+import { validateRequest } from "../../../middleware/validate";
+import authenticate from "../../../middleware/authenticate";
+import isAuthorized from "../../../middleware/authorize";
 
-const router = Router();
+const eventRouter = express.Router();
 
-router.post("/", controller.createEvent);
-router.get("/", controller.getEvents);
-router.get("/:id", controller.getEvent);
-router.put("/:id", controller.updateEvent);
-router.delete("/:id", controller.deleteEvent);
+// Create Event
+eventRouter.post(
+    "/",
+    authenticate,
+    isAuthorized({ hasRole: ["admin", "leader"] }),
+    validateRequest(eventSchemas.create),
+    eventController.createEvent
+);
 
-export default router;
+// Get All Events
+eventRouter.get(
+    "/",
+    authenticate,
+    eventController.getEvents
+);
+
+// Get Event by ID
+eventRouter.get(
+    "/:id",
+    authenticate,
+    validateRequest(eventSchemas.getById),
+    eventController.getEvent
+);
+
+// Update Event
+eventRouter.put(
+    "/:id",
+    authenticate,
+    isAuthorized({ hasRole: ["admin", "leader"] }),
+    validateRequest(eventSchemas.update),
+    eventController.updateEvent
+);
+
+// Delete Event
+eventRouter.delete(
+    "/:id",
+    authenticate,
+    isAuthorized({ hasRole: ["admin"] }),
+    validateRequest(eventSchemas.delete),
+    eventController.deleteEvent
+);
+
+export default eventRouter;
