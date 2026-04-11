@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import * as service from "../services/memberService";
 import { IdParam } from "../types/params";
-import { HTTP_STATUS } from "constants/httpConstants";
+import { HTTP_STATUS } from "../../../../constants/httpConstants";
 
 export const createMember = async (req: Request, res: Response) => {
     try{

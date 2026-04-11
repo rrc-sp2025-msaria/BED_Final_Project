@@ -2,17 +2,17 @@ import { Request, Response, NextFunction } from "express";
 import { AuthenticationError } from "../errors/errors";
 
 const tokens: Record<string, { uid: string; email: string; role: string }> = {
-    "admin-token-abc123": {
+    "admin-token-ghi789": {
         uid: "admin-uid-003",
         email: "admin@church.com",
         role: "admin",
     },
-    "leader-token-def456": {
+    "leader-token-abc123": {
         uid: "leader-uid-001",
         email: "leader@church.com",
         role: "leader",
     },
-    "member-token-ghi789": {
+    "member-token-def456": {
         uid: "member-uid-002",
         email: "member@church.com",
         role: "member",
