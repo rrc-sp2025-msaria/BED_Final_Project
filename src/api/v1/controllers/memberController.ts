@@ -1,61 +1,95 @@
-import { Request, Response } from "express";
-import * as service from "../services/memberService";
-import { IdParam } from "../types/params";
+import { Request, Response, NextFunction } from "express";
+import * as memberService from "../services/memberService";
 import { HTTP_STATUS } from "../../../../constants/httpConstants";
+import { successResponse } from "../../../../models/responseModel";
 
-export const createMember = async (req: Request, res: Response) => {
-    try{
-        const member = await service.createMember(req.body);
-        res.status(HTTP_STATUS.CREATED).json(member);
-    } catch (error: any) {
-        console.error("Create member error:", error);
-        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-            message: error.message || "Internal server error",
+export const createMember = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const newMember = await memberService.createMember(req.body);
+
+        res.status(HTTP_STATUS.CREATED).json({
+            message: "Member created",
+            data: newMember
         });
+    } catch (error) {
+        next(error);
     }
 };
 
-export const getMembers = async (req: Request, res: Response) => {
-    try{
-        res.json(await service.getMembers());
-    } catch (error: any) {
-        console.error("Get members error:", error);
-        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-            message: error.message || "Internal server error",
+export const getMembers = async (
+    _req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const members = await memberService.getMembers();
+
+        res.status(HTTP_STATUS.OK).json({
+            message: "Members retrieved",
+            count: members.length,
+            data: members
         });
+    } catch (error) {
+        next(error);
     }
 };
 
-export const getMember = async (req: Request<IdParam>, res: Response) => {
-    try{
-        res.json(await service.getMember(req.params.id));
-    } catch (error: any) {
-        console.error("Get member error:", error);
-        res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-            message: error.message || "Internal server error",
+export const getMember = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const { id } = req.params;
+
+        const member = await memberService.getMember(id as string);
+
+        res.status(HTTP_STATUS.OK).json({
+            message: "Member retrieved",
+            data: member
         });
+    } catch (error) {
+        next(error);
     }
 };
 
-export const updateMember = async (req: Request<IdParam>, res: Response) => {
-    try{
-        res.json(await service.updateMember(req.params.id, req.body));
-    } catch (error: any) {
-        console.error("Update member error:", error);
-        res.status(500).json({
-            message: error.message || "Internal server error",
+export const updateMember = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const { id } = req.params;
+
+        const updated = await memberService.updateMember(id as string, req.body);
+
+        res.status(HTTP_STATUS.OK).json({
+            message: "Member updated",
+            data: updated
         });
+    } catch (error) {
+        next(error);
     }
 };
 
-export const deleteMember = async (req: Request<IdParam>, res: Response) => {
-    try{
-        await service.deleteMember(req.params.id);
-        res.status(204).send();
-    } catch (error: any) {
-        console.error("Delete member error:", error);
-        res.status(500).json({
-            message: error.message || "Internal server error",
-        });
+export const deleteMember = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const { id } = req.params;
+
+        await memberService.deleteMember(id as string);
+
+        res.status(HTTP_STATUS.OK).json(
+            successResponse({}, "Member deleted")
+        );
+    } catch (error) {
+        next(error);
     }
 };
