@@ -10,7 +10,6 @@ export const createMember = async (
 ): Promise<void> => {
     try {
         const newMember = await memberService.createMember(req.body);
-
         res.status(HTTP_STATUS.CREATED).json({
             message: "Member created",
             data: newMember
@@ -27,7 +26,6 @@ export const getMembers = async (
 ): Promise<void> => {
     try {
         const members = await memberService.getMembers();
-
         res.status(HTTP_STATUS.OK).json({
             message: "Members retrieved",
             count: members.length,
@@ -45,9 +43,7 @@ export const getMember = async (
 ): Promise<void> => {
     try {
         const { id } = req.params;
-
         const member = await memberService.getMember(id as string);
-
         res.status(HTTP_STATUS.OK).json({
             message: "Member retrieved",
             data: member
@@ -64,9 +60,7 @@ export const updateMember = async (
 ): Promise<void> => {
     try {
         const { id } = req.params;
-
         const updated = await memberService.updateMember(id as string, req.body);
-
         res.status(HTTP_STATUS.OK).json({
             message: "Member updated",
             data: updated
@@ -83,9 +77,7 @@ export const deleteMember = async (
 ): Promise<void> => {
     try {
         const { id } = req.params;
-
         await memberService.deleteMember(id as string);
-
         res.status(HTTP_STATUS.OK).json(
             successResponse({}, "Member deleted")
         );
