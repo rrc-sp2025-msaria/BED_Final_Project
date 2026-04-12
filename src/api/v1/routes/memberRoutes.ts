@@ -1,28 +1,29 @@
 import express from "express";
-import * as eventController from "../controllers/eventController";
-import { eventSchemas } from "../../../../validation/eventSchemas";
+import * as memberController from "../controllers/memberController";
 import { validateRequest } from "../../../../middleware/validate";
+import { memberSchemas } from "../../../../validation/memberSchemas";
 import authenticate from "../../../../middleware/authenticate";
 import isAuthorized from "../../../../middleware/authorize";
 
-const eventRouter = express.Router();
-eventRouter.post("/", authenticate, isAuthorized({ hasRole: ["admin", "leader"] }),
-    validateRequest(eventSchemas.create), eventController.createEvent
+const memberRouter = express.Router();
+
+memberRouter.post("/", authenticate, isAuthorized({ hasRole: ["admin"] }),
+    validateRequest(memberSchemas.create), memberController.createMember
 );
 
-eventRouter.get("/", authenticate, eventController.getEvents
+memberRouter.get("/", authenticate, memberController.getMembers);
+
+memberRouter.get("/:id", authenticate, validateRequest(memberSchemas.getById),
+    memberController.getMember
 );
 
-eventRouter.get("/:id", authenticate,
-    validateRequest(eventSchemas.getById), eventController.getEvent
+memberRouter.put("/:id", authenticate,
+    isAuthorized({ hasRole: ["admin"], allowSameUser: true }),
+    validateRequest(memberSchemas.update), memberController.updateMember
 );
 
-eventRouter.put("/:id", authenticate, isAuthorized({ hasRole: ["admin", "leader"] }),
-    validateRequest(eventSchemas.update), eventController.updateEvent
+memberRouter.delete("/:id", authenticate, isAuthorized({ hasRole: ["admin"] }),
+    validateRequest(memberSchemas.delete), memberController.deleteMember
 );
 
-eventRouter.delete("/:id", authenticate, isAuthorized({ hasRole: ["admin"] }),
-    validateRequest(eventSchemas.delete), eventController.deleteEvent
-);
-
-export default eventRouter;
+export default memberRouter;
