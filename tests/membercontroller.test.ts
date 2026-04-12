@@ -11,7 +11,6 @@ describe("Member Controller", () => {
             statusCode: 201,
             response: {}
         });
-
         const res = await request(app)
             .post("/api/v1/members")
             .set("Authorization", "Bearer admin-token-ghi789")
@@ -20,7 +19,6 @@ describe("Member Controller", () => {
                 email: "john@test.com",
                 role: "member"
             });
-
         expect(res.status).toBe(201);
     });
 
@@ -29,11 +27,34 @@ describe("Member Controller", () => {
             statusCode: 200,
             response: { data: [] }
         });
-
         const res = await request(app)
             .get("/api/v1/members")
             .set("Authorization", "Bearer admin-token-ghi789");
+        expect(res.status).toBe(200);
+    });
 
+    it("should get member by id", async () => {
+        (memberService.getMember as jest.Mock).mockResolvedValue({});
+        const res = await request(app)
+            .get("/api/v1/members/1")
+            .set("Authorization", "Bearer admin-token-ghi789");
+        expect(res.status).toBe(200);
+    });
+
+    it("should update member", async () => {
+        (memberService.updateMember as jest.Mock).mockResolvedValue({});
+        const res = await request(app)
+            .put("/api/v1/members/1")
+            .set("Authorization", "Bearer admin-token-ghi789")
+            .send({ name: "Mark" });
+        expect(res.status).toBe(200);
+    });
+
+    it("should delete member", async () => {
+        (memberService.deleteMember as jest.Mock).mockResolvedValue({});
+        const res = await request(app)
+            .delete("/api/v1/members/1")
+            .set("Authorization", "Bearer admin-token-ghi789");
         expect(res.status).toBe(200);
     });
 });
