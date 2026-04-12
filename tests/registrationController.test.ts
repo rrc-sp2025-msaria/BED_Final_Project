@@ -16,8 +16,8 @@ describe("Registration Controller", () => {
             .post("/api/v1/registrations")
             .set("Authorization", "Bearer admin-token-ghi789")
             .send({
-                memberId: "1",
-                eventId: "2",
+                name: "Test Name",
+                event: "Band",
                 registeredAt: new Date().toISOString()
             });
 
