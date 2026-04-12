@@ -11,7 +11,6 @@ describe("Registration Controller", () => {
             statusCode: 201,
             response: {}
         });
-
         const res = await request(app)
             .post("/api/v1/registrations")
             .set("Authorization", "Bearer admin-token-ghi789")
@@ -20,7 +19,6 @@ describe("Registration Controller", () => {
                 event: "Band",
                 registeredAt: new Date().toISOString()
             });
-
         expect(res.status).toBe(201);
     });
 
@@ -29,11 +27,25 @@ describe("Registration Controller", () => {
             statusCode: 200,
             response: { data: [] }
         });
-
         const res = await request(app)
             .get("/api/v1/registrations")
             .set("Authorization", "Bearer admin-token-ghi789");
+        expect(res.status).toBe(200);
+    });
 
+    it("should get registrations by event", async () => {
+        (registrationService.getRegistrationsByEvent as jest.Mock).mockResolvedValue([]);
+        const res = await request(app)
+            .get("/api/v1/registrations/event/Nation Wide Anniversary")
+            .set("Authorization", "Bearer admin-token-ghi789");
+        expect(res.status).toBe(200);
+    });
+
+    it("should cancel registration", async () => {
+        (registrationService.cancelRegistration as jest.Mock).mockResolvedValue({});
+        const res = await request(app)
+            .delete("/api/v1/registrations/1")
+            .set("Authorization", "Bearer admin-token-ghi789");
         expect(res.status).toBe(200);
     });
 });
