@@ -12,6 +12,11 @@ registrationRouter.post("/", authenticate,
     validateRequest(registrationSchemas.create), registrationController.register
 );
 
+registrationRouter.get("/event/:event", authenticate,
+    isAuthorized({ hasRole: ["admin", "leader"] }),
+    registrationController.getRegistrationsByEvent
+);
+
 registrationRouter.get("/", authenticate, isAuthorized({ hasRole: ["admin", "leader"] }),
     registrationController.getRegistrations
 );

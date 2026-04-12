@@ -8,9 +8,9 @@ export const registrationSchemas = {
         }),
     },
 
-    getById: {
+    getByEvent: {
         params: Joi.object({
-            id: Joi.string().required(),
+            event: Joi.string().required(),
         }),
     },
 

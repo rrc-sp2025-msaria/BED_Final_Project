@@ -10,6 +10,13 @@ export const register = async (data: Registration) => {
     });
 };
 
+export const getRegistrationsByEvent = async (event: string) => {
+    const registrations = await repo.getAllRegistrations();
+    return registrations.filter(
+        (registration) => registration.event === event
+    );
+};
+
 export const getRegistrations = async () => {
     return repo.getAllRegistrations();
 };

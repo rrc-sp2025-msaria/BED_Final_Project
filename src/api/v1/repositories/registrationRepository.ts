@@ -19,12 +19,12 @@ export const getAllRegistrations = async (): Promise<Registration[]> => {
 };
 
 export const findRegistration = async (
-    memberId: string,
-    eventId: string
+    name: string,
+    event: string
 ) => {
     const snapshot = await collection
-        .where("memberId", "==", memberId)
-        .where("eventId", "==", eventId)
+        .where("name", "==", name)
+        .where("event", "==", event)
         .get();
         return !snapshot.empty;
 };
