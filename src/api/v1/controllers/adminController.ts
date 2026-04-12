@@ -14,14 +14,14 @@ export const setCustomClaims = async (
   try {
     // Basic validation
     if (!uid || !role) {
-      res.status(HTTP_STATUS.BAD_REQUEST).json(
+        res.status(HTTP_STATUS.BAD_REQUEST).json(
         successResponse({}, "uid and role are required")
       );
       return;
     }
     // Validate role
     if (!VALID_ROLES.includes(role)) {
-      res.status(HTTP_STATUS.BAD_REQUEST).json(
+        res.status(HTTP_STATUS.BAD_REQUEST).json(
         successResponse({}, "Invalid role. Must be admin, leader, or member")
       );
       return;
@@ -29,8 +29,7 @@ export const setCustomClaims = async (
     // Set Firebase custom claims
     await auth.setCustomUserClaims(uid, { role })
     res.status(HTTP_STATUS.OK).json(
-      successResponse(
-        {},
+      successResponse({},
         `Custom claims set for user: ${uid}. User must re-login to refresh token.`
       )
     );
