@@ -7,7 +7,6 @@ export const signIn = async (req: Request, res: Response) => {
             idToken: "admin-token-ghi789",
             email: email,
             localId: "admin-uid-003",
-            expiresIn: "3600",
             refreshToken: "mock-refresh-token"
         });
     }
@@ -16,7 +15,6 @@ export const signIn = async (req: Request, res: Response) => {
             idToken: "leader-token-abc123",
             email: email,
             localId: "leader-uid-001",
-            expiresIn: "3600",
             refreshToken: "mock-refresh-token"
         });
     }
@@ -25,7 +23,6 @@ export const signIn = async (req: Request, res: Response) => {
             idToken: "member-token-def456",
             email: email,
             localId: "member-uid-002",
-            expiresIn: "3600",
             refreshToken: "mock-refresh-token"
         });
     }

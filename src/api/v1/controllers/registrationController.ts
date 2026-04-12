@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import * as registrationService from "../services/registrationService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
-import { successResponse } from "../models/responseModel";
 
 export const register = async (
     req: Request,
@@ -43,10 +42,11 @@ export const cancelRegistration = async (
 ): Promise<void> => {
     try {
         const { id } = req.params;
-        await registrationService.cancelRegistration(id as string);
-        res.status(HTTP_STATUS.OK).json(
-            successResponse({}, "Registration cancelled")
-        );
+        const deleted = await registrationService.cancelRegistration(id as string);
+        res.status(HTTP_STATUS.OK).json({
+            message: "Registration cancelled",
+            data: deleted
+        });
     } catch (error) {
         next(error);
     }

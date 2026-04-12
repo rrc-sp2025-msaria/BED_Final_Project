@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import * as memberService from "../services/memberService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
-import { successResponse } from "../models/responseModel";
 
 export const createMember = async (
     req: Request,
@@ -77,10 +76,11 @@ export const deleteMember = async (
 ): Promise<void> => {
     try {
         const { id } = req.params;
-        await memberService.deleteMember(id as string);
-        res.status(HTTP_STATUS.OK).json(
-            successResponse({}, "Member deleted")
-        );
+        const deleted = await memberService.deleteMember(id as string);
+        res.status(HTTP_STATUS.OK).json({
+            message: "Member deleted",
+            data: deleted
+        });
     } catch (error) {
         next(error);
     }

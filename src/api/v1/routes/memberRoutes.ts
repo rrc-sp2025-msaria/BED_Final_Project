@@ -18,7 +18,7 @@ memberRouter.get("/:id", authenticate, validateRequest(memberSchemas.getById),
 );
 
 memberRouter.put("/:id", authenticate,
-    isAuthorized({ hasRole: ["admin"], allowSameUser: true }),
+    isAuthorized({ hasRole: ["admin", "leader", "member"], allowSameUser: true }),
     validateRequest(memberSchemas.update), memberController.updateMember
 );
 

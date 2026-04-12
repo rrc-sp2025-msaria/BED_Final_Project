@@ -1,6 +1,6 @@
 export interface Registration {
   id?: string;
-  memberId: string;
-  eventId: string;
+  name: string;
+  event: string;
   registeredAt: string;
 }

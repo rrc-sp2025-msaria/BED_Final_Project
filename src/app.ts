@@ -11,6 +11,7 @@ import eventRoutes from "./api/v1/routes/eventRoutes";
 import memberRoutes from "./api/v1/routes/memberRoutes";
 import registrationRoutes from "./api/v1/routes/registrationRoutes";
 import adminRoutes from "./api/v1/routes/adminRoutes";
+import authRoutes from "./api/v1/routes/authRoutes";
 
 dotenv.config();
 
@@ -25,6 +26,7 @@ app.use("/api/v1/events", eventRoutes);
 app.use("/api/v1/members", memberRoutes);
 app.use("/api/v1/registrations", registrationRoutes);
 app.use("/api/v1/admin", adminRoutes);
+app.use("/api/v1/auth", authRoutes)
 
 app.get("/api/v1/health", (req, res) => {
     res.status(200).json({

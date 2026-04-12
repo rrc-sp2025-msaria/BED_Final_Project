@@ -3,7 +3,7 @@ import Joi from "joi";
 export const eventSchemas = {
     create: {
         body: Joi.object({
-            title: Joi.string().min(3).max(100).required(),
+            event: Joi.string().min(3).max(100).required(),
             description: Joi.string().min(5).required(),
             date: Joi.string().isoDate().required(),
             location: Joi.string().min(3).required(),
@@ -21,7 +21,7 @@ export const eventSchemas = {
             id: Joi.string().required(),
         }),
         body: Joi.object({
-            title: Joi.string().min(3).max(100),
+            event: Joi.string().min(3).max(100),
             description: Joi.string().min(5),
             date: Joi.string().isoDate(),
             location: Joi.string().min(3),

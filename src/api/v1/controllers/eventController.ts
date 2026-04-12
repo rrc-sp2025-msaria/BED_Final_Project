@@ -1,7 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import * as eventService from "../services/eventService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
-import { successResponse } from "../models/responseModel";
 
 export const createEvent = async (
     req: Request,
@@ -77,10 +76,11 @@ export const deleteEvent = async (
 ): Promise<void> => {
     try {
         const { id } = req.params;
-        await eventService.deleteEvent(id as string);
-        res.status(HTTP_STATUS.OK).json(
-            successResponse({}, "Loan application deleted")
-        );
+        const deleted = await eventService.deleteEvent(id as string);
+        res.status(HTTP_STATUS.OK).json({
+            message: "Event deleted",
+            data: deleted
+        });
     } catch (error) {
         next(error);
     }
