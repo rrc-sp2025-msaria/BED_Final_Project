@@ -41,11 +41,11 @@ export const getEvent = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const { id } = req.params;
-        const event = await eventService.getEvent(id as string);
+        const { event } = req.params;
+        const _event = await eventService.getEvent(event as string);
         res.status(HTTP_STATUS.OK).json({
             message: "Event Retrieved",
-            data: event
+            data: _event
         });
     } catch (error) {
         next(error);
@@ -58,8 +58,8 @@ export const updateEvent = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const { id } = req.params;
-        const updated = await eventService.updateEvent(id as string, req.body);
+        const { event } = req.params;
+        const updated = await eventService.updateEvent(event as string, req.body);
         res.status(HTTP_STATUS.OK).json({
             message: "Event updated",
             data: updated
@@ -75,8 +75,8 @@ export const deleteEvent = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const { id } = req.params;
-        const deleted = await eventService.deleteEvent(id as string);
+        const { event } = req.params;
+        const deleted = await eventService.deleteEvent(event as string);
         res.status(HTTP_STATUS.OK).json({
             message: "Event deleted",
             data: deleted
