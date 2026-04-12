@@ -1,5 +1,5 @@
 import * as repo from "../repositories/memberRepository";
-import { Member } from "models/memberModel";
+import { Member } from "../models/memberModel";
 
 export const createMember = async (data: Member) => {
     return repo.createMember(data);

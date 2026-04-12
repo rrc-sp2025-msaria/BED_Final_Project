@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { ObjectSchema } from "joi";
-import { MiddlewareFunction } from "../src/api/v1/types/expressTypes";
-import { HTTP_STATUS } from "../constants/httpConstants";
+import { MiddlewareFunction } from "../types/expressTypes";
+import { HTTP_STATUS } from "../../../constants/httpConstants";
 
 interface RequestSchemas {
     body?: ObjectSchema;

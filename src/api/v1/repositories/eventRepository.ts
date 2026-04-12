@@ -1,5 +1,5 @@
-import { db } from "../../../../config/firebaseConfig";
-import { Event } from "../../../../models/eventModel";
+import { db } from "../../../config/firebaseConfig";
+import { Event } from "../models/eventModel";
 
 const collection = db.collection("events");
 

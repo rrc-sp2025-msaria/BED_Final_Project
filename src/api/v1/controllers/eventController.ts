@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import * as eventService from "../services/eventService";
-import { HTTP_STATUS } from "../../../../constants/httpConstants";
-import { successResponse } from "../../../../models/responseModel";
+import { HTTP_STATUS } from "../../../constants/httpConstants";
+import { successResponse } from "../models/responseModel";
 
 export const createEvent = async (
     req: Request,

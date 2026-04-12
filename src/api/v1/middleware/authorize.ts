@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { AuthorizationOptions } from "../models/authorizationOptions";
-import { MiddlewareFunction } from "../src/api/v1/types/expressTypes";
+import { MiddlewareFunction } from "../types/expressTypes";
 import { AuthorizationError } from "../errors/errors";
 
 const isAuthorized = (opts: AuthorizationOptions): MiddlewareFunction => {

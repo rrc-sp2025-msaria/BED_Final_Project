@@ -1,5 +1,5 @@
 import * as repo from "../repositories/eventRepository";
-import { Event } from "models/eventModel";
+import { Event } from "../models/eventModel";
 
 export const createEvent = async (data: Event) => {
     return repo.createEvent(data);

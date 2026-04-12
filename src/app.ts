@@ -3,9 +3,9 @@ import dotenv from "dotenv";
 import morgan from "morgan";
 import cors from "cors";
 
-import { getCorsOptions } from "../config/corsConfig";
-import { getHelmetConfig} from "../config/helmetConfig";
-import setupSwagger from "../config/swagger";
+import { getCorsOptions } from "./config/corsConfig";
+import { getHelmetConfig} from "./config/helmetConfig";
+import setupSwagger from "./config/swagger";
 
 import eventRoutes from "./api/v1/routes/eventRoutes";
 import memberRoutes from "./api/v1/routes/memberRoutes";
