@@ -1,12 +1,28 @@
-import { Router } from "express";
-import * as controller from "../controllers/memberController";
+import express from "express";
+import * as eventController from "../controllers/eventController";
+import { eventSchemas } from "../../../../validation/eventSchemas";
+import { validateRequest } from "../../../../middleware/validate";
+import authenticate from "../../../../middleware/authenticate";
+import isAuthorized from "../../../../middleware/authorize";
 
-const router = Router();
+const eventRouter = express.Router();
+eventRouter.post("/", authenticate, isAuthorized({ hasRole: ["admin", "leader"] }),
+    validateRequest(eventSchemas.create), eventController.createEvent
+);
 
-router.post("/", controller.createMember);
-router.get("/", controller.getMembers);
-router.get("/:id", controller.getMember);
-router.put("/:id", controller.updateMember);
-router.delete("/:id", controller.deleteMember);
+eventRouter.get("/", authenticate, eventController.getEvents
+);
 
-export default router;
+eventRouter.get("/:id", authenticate,
+    validateRequest(eventSchemas.getById), eventController.getEvent
+);
+
+eventRouter.put("/:id", authenticate, isAuthorized({ hasRole: ["admin", "leader"] }),
+    validateRequest(eventSchemas.update), eventController.updateEvent
+);
+
+eventRouter.delete("/:id", authenticate, isAuthorized({ hasRole: ["admin"] }),
+    validateRequest(eventSchemas.delete), eventController.deleteEvent
+);
+
+export default eventRouter;
