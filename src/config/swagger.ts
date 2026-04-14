@@ -5,7 +5,13 @@ import { generateSwaggerSpec } from "./swaggerOptions";
 const setupSwagger = (app: Express): void => {
     const specs = generateSwaggerSpec();
 
-    app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(specs));
+    app.use(
+        "/api-docs",
+        swaggerUi.serve,
+        swaggerUi.setup(specs, {
+            explorer: true,
+        })
+    );
 };
 
 export default setupSwagger;

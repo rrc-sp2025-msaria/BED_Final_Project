@@ -1,4 +1,4 @@
-# New Component: Email Notifications (Nodemailer)
+# New Component: Email Notifications
 
 ## Overview
 This feature will allow the system to send email notifications to users when they register 
