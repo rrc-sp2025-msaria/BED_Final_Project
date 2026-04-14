@@ -11,7 +11,6 @@ describe("Event Controller", () => {
             statusCode: 201,
             response: { message: "Event created" }
         });
-
         const res = await request(app)
             .post("/api/v1/events")
             .set("Authorization", "Bearer admin-token-ghi789")
