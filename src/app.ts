@@ -1,19 +1,18 @@
 import express from "express";
 import dotenv from "dotenv";
+dotenv.config();
 import morgan from "morgan";
 import cors from "cors";
 
-import { getCorsOptions } from "./config/corsConfig";
-import { getHelmetConfig} from "./config/helmetConfig";
-import setupSwagger from "./config/swagger";
+import { getCorsOptions } from "../config/corsConfig";
+import { getHelmetConfig} from "../config/helmetConfig";
+import setupSwagger from "../config/swagger";
 
 import eventRoutes from "./api/v1/routes/eventRoutes";
 import memberRoutes from "./api/v1/routes/memberRoutes";
 import registrationRoutes from "./api/v1/routes/registrationRoutes";
 import adminRoutes from "./api/v1/routes/adminRoutes";
 import authRoutes from "./api/v1/routes/authRoutes";
-
-dotenv.config();
 
 const app = express();
 
