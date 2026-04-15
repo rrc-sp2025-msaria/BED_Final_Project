@@ -75,8 +75,8 @@ export const deleteEvent = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const { event } = req.params;
-        const deleted = await eventService.deleteEvent(event as string);
+        const { id } = req.params;
+        const deleted = await eventService.deleteEvent(id as string);
         res.status(HTTP_STATUS.OK).json({
             message: "Event deleted",
             data: deleted

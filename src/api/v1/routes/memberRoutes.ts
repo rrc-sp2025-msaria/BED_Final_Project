@@ -51,7 +51,8 @@ memberRouter.post("/", authenticate, isAuthorized({ hasRole: ["admin"] }),
  *       '200':
  *         description: List of members
  */
-memberRouter.get("/", authenticate, memberController.getMembers);
+memberRouter.get("/", authenticate, isAuthorized({ hasRole: ["admin", "leader"]}),
+    memberController.getMembers);
 
 /**
  * @openapi
@@ -60,8 +61,8 @@ memberRouter.get("/", authenticate, memberController.getMembers);
  *     summary: Get member by ID
  *     tags: [Members]
  */
-memberRouter.get("/:id", authenticate, validateRequest(memberSchemas.getById),
-    memberController.getMember
+memberRouter.get("/:id", authenticate, isAuthorized({ hasRole: ["admin", "leader"]}),
+    validateRequest(memberSchemas.getById), memberController.getMember
 );
 
 /**

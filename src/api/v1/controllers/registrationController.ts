@@ -18,27 +18,6 @@ export const register = async (
     }
 };
 
-export const getRegistrationsByEvent = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-): Promise<void> => {
-    try {
-        const { event } = req.params;
-        const registrations =
-            await registrationService.getRegistrationsByEvent(
-                event as string
-            );
-        res.status(HTTP_STATUS.OK).json({
-            message: `Registrations retrieved for ${event}`,
-            count: registrations.length,
-            data: registrations,
-        });
-    } catch (error) {
-        next(error);
-    }
-};
-
 export const getRegistrations = async (
     _req: Request,
     res: Response,
@@ -56,6 +35,25 @@ export const getRegistrations = async (
     }
 };
 
+export const getRegistrationsByEvent = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const { event } = req.params;
+        const registrations =
+            await registrationService.getRegistrationsByEvent(event as string);
+        res.status(HTTP_STATUS.OK).json({
+            message: `Registrations retrieved for ${event}`,
+            count: registrations.length,
+            data: registrations
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
 export const cancelRegistration = async (
     req: Request,
     res: Response,
@@ -63,10 +61,9 @@ export const cancelRegistration = async (
 ): Promise<void> => {
     try {
         const { id } = req.params;
-        const deleted = await registrationService.cancelRegistration(id as string);
+        await registrationService.cancelRegistration(id as string);
         res.status(HTTP_STATUS.OK).json({
-            message: "Registration cancelled",
-            data: deleted
+            message: "Registration cancelled"
         });
     } catch (error) {
         next(error);

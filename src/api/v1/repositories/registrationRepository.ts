@@ -1,34 +1,39 @@
 import { db } from "../../../../config/firebaseConfig";
 import { Registration } from "../models/registrationModel";
 
-const collection = db.collection("registrations");
+const COLLECTION = "registrations";
 
-export const createRegistration = async (
-    registration: Registration
-): Promise<Registration> => {
-    const doc = await collection.add(registration);
-    return { id: doc.id, ...registration };
+export const createRegistration = async (data: Registration) => {
+    const doc = await db.collection(COLLECTION).add(data);
+    return { id: doc.id, ...data };
 };
 
-export const getAllRegistrations = async (): Promise<Registration[]> => {
-    const snapshot = await collection.get();
+export const getAllRegistrations = async () => {
+    const snapshot = await db.collection(COLLECTION).get();
     return snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-    })) as Registration[];
+        id: doc.id, ...(doc.data() as Registration),
+    }));
 };
 
-export const findRegistration = async (
-    name: string,
-    event: string
-) => {
-    const snapshot = await collection
+export const findRegistration = async (name: string, event: string) => {
+    const snapshot = await db
+        .collection(COLLECTION)
         .where("name", "==", name)
         .where("event", "==", event)
         .get();
-        return !snapshot.empty;
+    return !snapshot.empty;
+};
+
+export const getRegistrationsByEvent = async (event: string) => {
+    const snapshot = await db
+        .collection(COLLECTION)
+        .where("event", "==", event)
+        .get();
+    return snapshot.docs.map(doc => ({ id: doc.id,
+        ...(doc.data() as Registration),
+    }));
 };
 
 export const deleteRegistration = async (id: string) => {
-    await collection.doc(id).delete();
+    await db.collection(COLLECTION).doc(id).delete();
 };

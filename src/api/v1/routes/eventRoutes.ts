@@ -13,37 +13,11 @@ const eventRouter = express.Router();
  *   post:
  *     summary: Create a new event
  *     tags: [Events]
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             required:
- *               - event
- *               - description
- *               - date
- *               - location
- *             properties:
- *               event:
- *                 type: string
- *                 example: "Sunday Service"
- *               description:
- *                 type: string
- *                 example: "Weekly worship service"
- *               date:
- *                 type: string
- *                 example: "2026-01-01"
- *               location:
- *                 type: string
- *                 example: "Main Hall"
- *     responses:
- *       '201':
- *         description: Event created successfully
- *       '400':
- *         description: Invalid input
+ *     security:
+ *       - bearerAuth: []
  */
-eventRouter.post("/", authenticate, isAuthorized({ hasRole: ["admin", "leader"] }),
+eventRouter.post("/", authenticate,
+    isAuthorized({ hasRole: ["admin", "leader"] }),
     validateRequest(eventSchemas.create), eventController.createEvent
 );
 
@@ -53,12 +27,11 @@ eventRouter.post("/", authenticate, isAuthorized({ hasRole: ["admin", "leader"] 
  *   get:
  *     summary: Get all events
  *     tags: [Events]
- *     responses:
- *       '200':
- *         description: List of events
+ *     security:
+ *       - bearerAuth: []
  */
-eventRouter.get("/", authenticate, eventController.getEvents
-);
+eventRouter.get("/", authenticate, isAuthorized({ hasRole: ["admin", "leader", "member"] }),
+    eventController.getEvents);
 
 /**
  * @openapi
@@ -66,19 +39,10 @@ eventRouter.get("/", authenticate, eventController.getEvents
  *   get:
  *     summary: Get event by ID
  *     tags: [Events]
- *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema:
- *           type: string
- *     responses:
- *       '200':
- *         description: Event found
- *       '404':
- *         description: Event not found
+ *     security:
+ *       - bearerAuth: []
  */
-eventRouter.get("/:id", authenticate,
+eventRouter.get("/:id", authenticate, isAuthorized({ hasRole: ["admin", "leader", "member"]}),
     validateRequest(eventSchemas.getById), eventController.getEvent
 );
 
@@ -88,8 +52,11 @@ eventRouter.get("/:id", authenticate,
  *   put:
  *     summary: Update an event
  *     tags: [Events]
+ *     security:
+ *       - bearerAuth: []
  */
-eventRouter.put("/:id", authenticate, isAuthorized({ hasRole: ["admin", "leader"] }),
+eventRouter.put("/:id", authenticate,
+    isAuthorized({ hasRole: ["admin", "leader"] }),
     validateRequest(eventSchemas.update), eventController.updateEvent
 );
 
@@ -99,6 +66,8 @@ eventRouter.put("/:id", authenticate, isAuthorized({ hasRole: ["admin", "leader"
  *   delete:
  *     summary: Delete an event
  *     tags: [Events]
+ *     security:
+ *       - bearerAuth: []
  */
 eventRouter.delete("/:id", authenticate, isAuthorized({ hasRole: ["admin"] }),
     validateRequest(eventSchemas.delete), eventController.deleteEvent
