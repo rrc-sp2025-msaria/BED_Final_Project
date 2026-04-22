@@ -11,10 +11,6 @@ const isAuthorized = (options: Options) => {
         if (!user) {
             return res.status(403).json({ message: "Forbidden" });
         }
-        // Test Mode: allow everything
-        if (process.env.NODE_ENV === "test") {
-            return next();
-        }
         if (options.hasRole && !options.hasRole.includes(user.role)) {
             return res.status(403).json({ message: "Insufficient role" });
         }
