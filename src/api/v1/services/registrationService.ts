@@ -1,14 +1,26 @@
 import * as repo from "../repositories/registrationRepository";
 import { Registration } from "../models/registrationModel";
+import { sendRegistrationEmail } from "../services/emailService";
 
 export const register = async (data: Registration) => {
     const exists = await repo.findRegistration(data.name, data.event);
     if (exists) throw new Error("Already registered");
 
-    return repo.createRegistration({
+    const registration = await repo.createRegistration({
         ...data,
         registeredAt: new Date().toISOString(),
     });
+
+    // Send confirmation email AFTER successful DB write
+    try {
+        // NOTE: ensure your Registration model includes "email"
+        await sendRegistrationEmail(data.email, data.name, data.event);
+    } catch (error) {
+        // Do NOT fail registration if email fails
+        console.error("Email failed:", error);
+    }
+
+    return registration;
 };
 
 export const getRegistrations = async () => {
