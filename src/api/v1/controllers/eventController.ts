@@ -10,8 +10,8 @@ export const createEvent = async (
     try {
         const newEvent = await eventService.createEvent(req.body);
         res.status(HTTP_STATUS.CREATED).json({
-            message:"Event created",
-            data: newEvent
+            message: "Event created",
+            data: newEvent,
         });
     } catch (error) {
         next(error);
@@ -24,11 +24,15 @@ export const getEvents = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const events = await eventService.getEvents();
+        const { name, sort } = req.query;
+        const events = await eventService.getEvents({
+            name: name as string,
+            sort: sort as string,
+        });
         res.status(HTTP_STATUS.OK).json({
             message: "Events retrieved",
             count: events.length,
-            data: events
+            data: events,
         });
     } catch (error) {
         next(error);
@@ -44,8 +48,8 @@ export const getEvent = async (
         const { event } = req.params;
         const _event = await eventService.getEvent(event as string);
         res.status(HTTP_STATUS.OK).json({
-            message: "Event Retrieved",
-            data: _event
+            message: "Event retrieved",
+            data: _event,
         });
     } catch (error) {
         next(error);
@@ -58,11 +62,14 @@ export const updateEvent = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const { event } = req.params;
-        const updated = await eventService.updateEvent(event as string, req.body);
+        const { id } = req.params;
+        const updated = await eventService.updateEvent(
+            id as string,
+            req.body
+        );
         res.status(HTTP_STATUS.OK).json({
             message: "Event updated",
-            data: updated
+            data: updated,
         });
     } catch (error) {
         next(error);
@@ -76,10 +83,9 @@ export const deleteEvent = async (
 ): Promise<void> => {
     try {
         const { id } = req.params;
-        const deleted = await eventService.deleteEvent(id as string);
+        await eventService.deleteEvent(id as string);
         res.status(HTTP_STATUS.OK).json({
-            message: "Event deleted",
-            data: deleted
+            message: "Event deleted"
         });
     } catch (error) {
         next(error);
