@@ -1,8 +1,23 @@
 import * as repo from "../repositories/memberRepository";
 import { Member } from "../models/memberModel";
+import { auth } from "../../../../config/firebaseConfig";
 
-export const createMember = async (data: Member) => {
-    return repo.createMember(data);
+export const createMember = async (data: Member & { password: string }) => {
+    // Create Firebase Auth user
+    const userRecord = await auth.createUser({
+        email: data.email,
+        password: data.password,
+        displayName: data.name,
+    });
+
+    // Store member in Firestore with firebase uid
+    const memberData = {
+        name: data.name,
+        email: data.email,
+        role: data.role,
+        uid: userRecord.uid
+    };
+    return repo.createMember(memberData);
 };
 
 export const getMembers = async () => {
@@ -20,5 +35,6 @@ export const updateMember = async (id: string, data: Partial<Member>) => {
 };
 
 export const deleteMember = async (id: string) => {
+    await auth.deleteUser(id);
     return repo.deleteMember(id);
 };

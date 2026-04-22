@@ -24,10 +24,17 @@ export const getEvents = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const { name, sort } = req.query;
+        const name =
+            typeof req.query.name === "string"
+                ? req.query.name
+                : undefined;
+        const sort =
+            typeof req.query.sort === "string"
+                ? req.query.sort
+                : undefined;
         const events = await eventService.getEvents({
-            name: name as string,
-            sort: sort as string,
+            name,
+            sort
         });
         res.status(HTTP_STATUS.OK).json({
             message: "Events retrieved",
