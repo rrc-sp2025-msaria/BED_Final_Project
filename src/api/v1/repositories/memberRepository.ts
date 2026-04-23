@@ -4,8 +4,11 @@ import { Member } from "../models/memberModel";
 const collection = db.collection("members");
 
 export const createMember = async (member: Member): Promise<Member> => {
-    const doc = await collection.add(member);
-    return { id: doc.id, ...member };
+    if(!member.uid) {
+        throw new Error("UID is required to create member");
+    }
+    await collection.doc(member.uid).set(member);
+    return member;
 };
 
 export const getAllMembers = async (): Promise<Member[]> => {

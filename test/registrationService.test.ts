@@ -2,6 +2,13 @@ import * as registrationService from "../services/registrationService";
 import * as repo from "../src/api/v1/repositories/registrationRepository";
 
 jest.mock("../src/api/v1/repositories/registrationRepository");
+jest.mock("../src/api/v1/repositories/eventRepository", () => ({
+    getEventByName: jest.fn().mockResolvedValue({
+        id: "1",
+        name: "Team Night",
+        date: "2026-05-01"
+    })
+}));
 
 describe("Registration Service", () => {
     beforeEach(() => jest.clearAllMocks());
