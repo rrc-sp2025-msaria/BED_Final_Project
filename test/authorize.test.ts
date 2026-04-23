@@ -8,11 +8,8 @@ describe("authorize middleware", () => {
             json: jest.fn()
         };
         const next = jest.fn();
-
         const middleware = isAuthorized({ hasRole: ["admin"] });
-
         middleware(req, res, next);
-
         expect(res.status).toHaveBeenCalledWith(403);
     });
 
@@ -22,11 +19,8 @@ describe("authorize middleware", () => {
         };
         const res: any = {};
         const next = jest.fn();
-
         const middleware = isAuthorized({ hasRole: ["admin"] });
-
         middleware(req, res, next);
-
         expect(next).toHaveBeenCalled();
     });
 });
