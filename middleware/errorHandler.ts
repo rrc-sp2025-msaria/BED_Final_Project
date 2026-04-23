@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { AuthenticationError, AuthorizationError, ServiceError, NotFoundError
-} from "../errors/errors";
-import { HTTP_STATUS } from "../../../constants/httpConstants";
+} from "../src/api/v1/errors/errors";
+import { HTTP_STATUS } from "../src/constants/httpConstants";
 
 const errorHandler = (
     err: unknown,

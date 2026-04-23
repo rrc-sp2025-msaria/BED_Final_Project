@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import * as memberService from "../services/memberService";
+import * as memberService from "../../../../services/memberService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
 const getId = (req: Request) => {

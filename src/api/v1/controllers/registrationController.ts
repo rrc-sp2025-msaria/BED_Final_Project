@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import * as registrationService from "../services/registrationService";
+import * as registrationService from "../../../../services/registrationService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
 export const register = async (

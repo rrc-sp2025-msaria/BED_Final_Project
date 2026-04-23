@@ -1,9 +1,9 @@
 import express from "express";
 import * as eventController from "../controllers/eventController";
 import { eventSchemas } from "../validation/eventSchemas";
-import { validateRequest } from "../middleware/validate";
-import authenticate from "../middleware/authenticate";
-import isAuthorized from "../middleware/authorize";
+import { validateRequest } from "../../../../middleware/validate";
+import authenticate from "../../../../middleware/authenticate";
+import isAuthorized from "../../../../middleware/authorize";
 
 const eventRouter = express.Router();
 

@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import errorHandler from "../src/api/v1/middleware/errorHandler";
+import errorHandler from "../middleware/errorHandler";
 import { AuthenticationError, AuthorizationError, ServiceError, NotFoundError
 } from "../src/api/v1/errors/errors";
 import { HTTP_STATUS } from "../src/constants/httpConstants";

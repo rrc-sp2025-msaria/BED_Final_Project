@@ -1,5 +1,7 @@
-jest.mock("../src/api/v1/services/emailService", () => ({
-    sendRegistrationEmail: jest.fn().mockResolvedValue(true),
+jest.mock("nodemailer", () => ({
+    createTransport: jest.fn(() => ({
+        sendMail: jest.fn().mockResolvedValue(true),
+    })),
 }));
 
 jest.mock("../config/firebaseConfig", () => ({

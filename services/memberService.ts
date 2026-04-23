@@ -1,6 +1,6 @@
-import * as repo from "../repositories/memberRepository";
-import { Member } from "../models/memberModel";
-import { auth } from "../../../../config/firebaseConfig";
+import * as repo from "../src/api/v1/repositories/memberRepository";
+import { Member } from "../src/api/v1/models/memberModel";
+import { auth } from "../config/firebaseConfig";
 
 export const createMember = async (data: Member & { password: string }) => {
     // Create Firebase Auth user

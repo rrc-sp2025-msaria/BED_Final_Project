@@ -1,6 +1,6 @@
-import * as repo from "../repositories/registrationRepository";
-import { Registration } from "../models/registrationModel";
-import { sendRegistrationEmail } from "../services/emailService";
+import * as repo from "../src/api/v1/repositories/registrationRepository";
+import { Registration } from "../src/api/v1/models/registrationModel";
+import { sendRegistrationEmail } from "./emailService";
 
 export const register = async (data: Registration) => {
     const exists = await repo.findRegistration(data.name, data.event);

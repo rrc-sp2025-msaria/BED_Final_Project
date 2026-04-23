@@ -1,9 +1,9 @@
 import express from "express";
 import * as registrationController from "../controllers/registrationController";
-import { validateRequest } from "../middleware/validate";
+import { validateRequest } from "../../../../middleware/validate";
 import { registrationSchemas } from "../validation/registrationSchemas";
-import authenticate from "../middleware/authenticate";
-import isAuthorized from "../middleware/authorize";
+import authenticate from "../../../../middleware/authenticate";
+import isAuthorized from "../../../../middleware/authorize";
 
 const registrationRouter = express.Router();
 

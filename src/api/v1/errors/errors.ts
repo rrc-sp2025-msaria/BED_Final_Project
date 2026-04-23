@@ -1,72 +1,64 @@
-import { Request, Response, NextFunction } from "express";
-import {
-    AuthenticationError,
-    AuthorizationError,
-    ServiceError,
-    NotFoundError
-} from "../errors/errors";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
-const errorHandler = (
-    err: unknown,
-    req: Request,
-    res: Response,
-    _next: NextFunction
-) => {
-    const timestamp = new Date().toISOString();
-
-    if (err instanceof AuthenticationError) {
-        return res.status(HTTP_STATUS.UNAUTHORIZED).json({
-            success: false,
-            error: {
-                message: err.message,
-                code: err.code
-            },
-            timestamp
-        });
+export class AppError extends Error {
+    constructor(
+        public message: string,
+        public code: string,
+        public statusCode: number
+    ) {
+        super(message);
+        this.name = this.constructor.name;
+        Object.setPrototypeOf(this, new.target.prototype);
+        Error.captureStackTrace(this, this.constructor);
     }
+}
 
-    if (err instanceof AuthorizationError) {
-        return res.status(HTTP_STATUS.FORBIDDEN).json({
-            success: false,
-            error: {
-                message: err.message,
-                code: err.code
-            },
-            timestamp
-        });
+export class RepositoryError extends AppError {
+    constructor(
+        message: string,
+        code: string = "REPOSITORY_ERROR",
+        statusCode: number = HTTP_STATUS.INTERNAL_SERVER_ERROR
+    ) {
+        super(message, code, statusCode);
     }
+}
 
-    if (err instanceof ServiceError) {
-        return res.status(err.statusCode).json({
-            success: false,
-            error: {
-                message: err.message,
-                code: err.code
-            },
-            timestamp
-        });
+export class ServiceError extends AppError {
+    constructor(
+        message: string,
+        code: string = "SERVICE_ERROR",
+        statusCode: number = HTTP_STATUS.INTERNAL_SERVER_ERROR
+    ) {
+        super(message, code, statusCode);
     }
+}
 
-    if (err instanceof NotFoundError) {
-        return res.status(HTTP_STATUS.NOT_FOUND).json({
-            success: false,
-            error: {
-                message: err.message,
-                code: err.code
-            },
-            timestamp
-        });
+export class AuthenticationError extends AppError {
+    constructor(
+        message: string,
+        code: string = "AUTHENTICATION_ERROR",
+        statusCode: number = HTTP_STATUS.UNAUTHORIZED
+    ) {
+        super(message, code, statusCode);
     }
+}
 
-    return res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
-        success: false,
-        error: {
-            message: "An unexpected error occurred",
-            code: "UNKNOWN_ERROR"
-        },
-        timestamp
-    });
-};
+export class AuthorizationError extends AppError {
+    constructor(
+        message: string,
+        code: string = "AUTHORIZATION_ERROR",
+        statusCode: number = HTTP_STATUS.FORBIDDEN
+    ) {
+        super(message, code, statusCode);
+    }
+}
 
-export default errorHandler;
+export class NotFoundError extends AppError {
+    constructor(
+        message: string = "Resource not found",
+        code: string = "NOT_FOUND",
+        statusCode: number = HTTP_STATUS.NOT_FOUND
+    ) {
+        super(message, code, statusCode);
+    }
+}

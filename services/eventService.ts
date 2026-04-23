@@ -1,8 +1,8 @@
-import * as repo from "../repositories/eventRepository";
-import { Event } from "../models/eventModel";
+import * as repo from "../src/api/v1/repositories/eventRepository";
+import { Event } from "../src/api/v1/models/eventModel";
 
 interface EventQuery {
-    name?: string;
+    event?: string;
     sort?: string;
 }
 
@@ -12,9 +12,9 @@ export const getEvents = async (query?: EventQuery) => {
     let filtered = events;
 
     // Filter by name
-    if (query?.name) {
+    if (query?.event) {
         filtered = filtered.filter(e =>
-            e.event.toLowerCase().includes(query.name!.toLowerCase())
+            e.event.toLowerCase().includes(query.event!.toLowerCase())
         );
     }
 

@@ -1,9 +1,9 @@
 import express from "express";
 import * as memberController from "../controllers/memberController";
-import { validateRequest } from "../middleware/validate";
+import { validateRequest } from "../../../../middleware/validate";
 import { memberSchemas } from "../validation/memberSchemas";
-import authenticate from "../middleware/authenticate";
-import isAuthorized from "../middleware/authorize";
+import authenticate from "../../../../middleware/authenticate";
+import isAuthorized from "../../../../middleware/authorize";
 
 const memberRouter = express.Router();
 

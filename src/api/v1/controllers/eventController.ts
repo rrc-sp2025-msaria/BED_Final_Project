@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import * as eventService from "../services/eventService";
+import * as eventService from "../../../../services/eventService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
 export const createEvent = async (
@@ -24,16 +24,16 @@ export const getEvents = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const name =
-            typeof req.query.name === "string"
-                ? req.query.name
+        const event =
+            typeof req.query.event === "string"
+                ? req.query.event
                 : undefined;
         const sort =
             typeof req.query.sort === "string"
                 ? req.query.sort
                 : undefined;
         const events = await eventService.getEvents({
-            name,
+            event,
             sort
         });
         res.status(HTTP_STATUS.OK).json({
