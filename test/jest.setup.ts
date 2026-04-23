@@ -25,6 +25,7 @@ jest.mock("../config/firebaseConfig", () => ({
                 get: jest.fn(),
                 update: jest.fn(),
                 delete: jest.fn(),
+                set: jest.fn
             })),
             where: jest.fn(() => ({
                 limit: jest.fn(() => ({

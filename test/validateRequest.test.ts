@@ -75,7 +75,7 @@ describe("validateRequest Middleware", () => {
                 id: Joi.string().required(),
             }),
         };
-        mockReq.params = { id: "loan123" };
+        mockReq.params = { id: "abc123" };
         const middleware = validateRequest(testSchemas);
         middleware(
             mockReq as Request,
@@ -120,8 +120,8 @@ describe("validateRequest Middleware", () => {
                 include: Joi.string().valid("details", "summary").optional(),
             }),
         };
-        mockReq.params = { id: "loan123" };
-        mockReq.body = { name: "Updated Loan" };
+        mockReq.params = { id: "abc123" };
+        mockReq.body = { name: "test" };
         mockReq.query = { include: "details" };
         const middleware = validateRequest(testSchemas);
         middleware(

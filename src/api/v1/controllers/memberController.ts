@@ -2,15 +2,10 @@ import { Request, Response, NextFunction } from "express";
 import * as memberService from "../../../../services/memberService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
-const getId = (req: Request) => {
-    return typeof req.params.id === "string" ? req.params.id : "";
-};
+const getId = (req: Request) =>
+    typeof req.params.id === "string" ? req.params.id : "";
 
-export const createMember = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-) => {
+export const createMember = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const member = await memberService.createMember(req.body);
         res.status(HTTP_STATUS.CREATED).json({
@@ -22,11 +17,7 @@ export const createMember = async (
     }
 };
 
-export const getMembers = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-) => {
+export const getMembers = async (_req: Request, res: Response, next: NextFunction) => {
     try {
         const members = await memberService.getMembers();
         res.status(HTTP_STATUS.OK).json({
@@ -38,16 +29,9 @@ export const getMembers = async (
     }
 };
 
-export const getMember = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-) => {
+export const getMember = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const id = getId(req);
-        if (!id) {
-            return res.status(400).json({ message: "Invalid member id" });
-        }
         const member = await memberService.getMember(id);
         res.status(HTTP_STATUS.OK).json({
             message: "Member retrieved",
@@ -58,16 +42,9 @@ export const getMember = async (
     }
 };
 
-export const updateMember = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-) => {
+export const updateMember = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const id = getId(req);
-        if (!id) {
-            return res.status(400).json({ message: "Invalid member id" });
-        }
         const updated = await memberService.updateMember(id, req.body);
         res.status(HTTP_STATUS.OK).json({
             message: "Member updated",
@@ -78,16 +55,9 @@ export const updateMember = async (
     }
 };
 
-export const deleteMember = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-) => {
+export const deleteMember = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const id = getId(req);
-        if (!id) {
-            return res.status(400).json({ message: "Invalid member id" });
-        }
         await memberService.deleteMember(id);
         res.status(HTTP_STATUS.OK).json({
             message: "Member deleted"

@@ -5,13 +5,18 @@ const COLLECTION = "registrations";
 
 export const createRegistration = async (data: Registration) => {
     const doc = await db.collection(COLLECTION).add(data);
-    return { id: doc.id, ...data };
+    return {
+        id: doc.id,
+        ...data,
+    };
 };
 
 export const getAllRegistrations = async () => {
     const snapshot = await db.collection(COLLECTION).get();
+
     return snapshot.docs.map(doc => ({
-        id: doc.id, ...(doc.data() as Registration),
+        id: doc.id,
+        ...(doc.data() as Registration),
     }));
 };
 
@@ -29,7 +34,8 @@ export const getRegistrationsByEvent = async (event: string) => {
         .collection(COLLECTION)
         .where("event", "==", event)
         .get();
-    return snapshot.docs.map(doc => ({ id: doc.id,
+    return snapshot.docs.map(doc => ({
+        id: doc.id,
         ...(doc.data() as Registration),
     }));
 };

@@ -1,71 +1,50 @@
 import { Request, Response, NextFunction } from "express";
-import * as registrationService from "../../../../services/registrationService";
+import * as service from "../../../../services/registrationService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
-export const register = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-): Promise<void> => {
+export const register = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const registration = await registrationService.register(req.body);
+        const result = await service.register(req.body);
         res.status(HTTP_STATUS.CREATED).json({
             message: "Registration created",
-            data: registration
+            data: result,
         });
-    } catch (error) {
-        next(error);
+    } catch (err) {
+        next(err);
     }
 };
 
-export const getRegistrations = async (
-    _req: Request,
-    res: Response,
-    next: NextFunction
-): Promise<void> => {
+export const getRegistrations = async (_req: Request, res: Response, next: NextFunction) => {
     try {
-        const registrations = await registrationService.getRegistrations();
+        const data = await service.getRegistrations();
         res.status(HTTP_STATUS.OK).json({
             message: "Registrations retrieved",
-            count: registrations.length,
-            data: registrations
+            data,
         });
-    } catch (error) {
-        next(error);
+    } catch (err) {
+        next(err);
     }
 };
 
-export const getRegistrationsByEvent = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-): Promise<void> => {
+export const getRegistrationsByEvent = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const { event } = req.params;
-        const registrations =
-            await registrationService.getRegistrationsByEvent(event as string);
+        const data = await service.getRegistrationsByEvent(req.params.event as string);
         res.status(HTTP_STATUS.OK).json({
-            message: `Registrations retrieved for ${event}`,
-            count: registrations.length,
-            data: registrations
+            message: "Registrations retrieved",
+            data,
         });
-    } catch (error) {
-        next(error);
+    } catch (err) {
+        next(err);
     }
 };
 
-export const cancelRegistration = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-): Promise<void> => {
+export const cancelRegistration = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const { id } = req.params;
-        await registrationService.cancelRegistration(id as string);
+        await service.cancelRegistration(req.params.id as string);
         res.status(HTTP_STATUS.OK).json({
-            message: "Registration cancelled"
+            message: "Registration cancelled",
         });
-    } catch (error) {
-        next(error);
+    } catch (err) {
+        next(err);
     }
 };

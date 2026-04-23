@@ -1,100 +1,62 @@
 import { Request, Response, NextFunction } from "express";
-import * as eventService from "../../../../services/eventService";
+import * as service from "../../../../services/eventService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
-export const createEvent = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-): Promise<void> => {
+export const createEvent = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const newEvent = await eventService.createEvent(req.body);
+        const result = await service.createEvent(req.body);
         res.status(HTTP_STATUS.CREATED).json({
             message: "Event created",
-            data: newEvent,
+            data: result,
         });
-    } catch (error) {
-        next(error);
+    } catch (err) {
+        next(err);
     }
 };
 
-export const getEvents = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-): Promise<void> => {
+export const getEvents = async (_req: Request, res: Response, next: NextFunction) => {
     try {
-        const event =
-            typeof req.query.event === "string"
-                ? req.query.event
-                : undefined;
-        const sort =
-            typeof req.query.sort === "string"
-                ? req.query.sort
-                : undefined;
-        const events = await eventService.getEvents({
-            event,
-            sort
-        });
+        const data = await service.getEvents();
         res.status(HTTP_STATUS.OK).json({
             message: "Events retrieved",
-            count: events.length,
-            data: events,
+            data,
         });
-    } catch (error) {
-        next(error);
+    } catch (err) {
+        next(err);
     }
 };
 
-export const getEvent = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-): Promise<void> => {
+export const getEvent = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const { event } = req.params;
-        const _event = await eventService.getEvent(event as string);
+        const data = await service.getEvent(req.params.id as string);
         res.status(HTTP_STATUS.OK).json({
             message: "Event retrieved",
-            data: _event,
+            data,
         });
-    } catch (error) {
-        next(error);
+    } catch (err) {
+        next(err);
     }
 };
 
-export const updateEvent = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-): Promise<void> => {
+export const updateEvent = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const { id } = req.params;
-        const updated = await eventService.updateEvent(
-            id as string,
-            req.body
-        );
+        const data = await service.updateEvent(req.params.id as string, req.body);
         res.status(HTTP_STATUS.OK).json({
             message: "Event updated",
-            data: updated,
+            data,
         });
-    } catch (error) {
-        next(error);
+    } catch (err) {
+        next(err);
     }
 };
 
-export const deleteEvent = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-): Promise<void> => {
+export const deleteEvent = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const { id } = req.params;
-        await eventService.deleteEvent(id as string);
+        await service.deleteEvent(req.params.id as string);
         res.status(HTTP_STATUS.OK).json({
-            message: "Event deleted"
+            message: "Event deleted",
         });
-    } catch (error) {
-        next(error);
+    } catch (err) {
+        next(err);
     }
 };

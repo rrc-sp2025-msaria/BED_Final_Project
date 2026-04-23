@@ -18,8 +18,7 @@ describe("Email Service", () => {
         await emailService.sendRegistrationEmail(
             "test@hotmail.com",
             "John",
-            "Worship Night",
-            "2026-05-01"
+            "Worship Night"
         );
         expect(sendMailMock).toHaveBeenCalledWith(
             expect.objectContaining({
@@ -35,8 +34,7 @@ describe("Email Service", () => {
             emailService.sendRegistrationEmail(
                 "test@hotmail.com",
                 "John",
-                "Worship Night",
-                "2026-05-01"
+                "Worship Night"
             )
         ).rejects.toThrow("SMTP failure");
     });

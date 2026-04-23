@@ -13,18 +13,18 @@ const transporter = nodemailer.createTransport({
 export const sendRegistrationEmail = async (
     to: string,
     memberName: string,
-    eventName: string,
-    eventDate: string
+    eventName: string
 ): Promise<void> => {
     await transporter.sendMail({
-        from: `"Church System" <${process.env.SMTP_USER}>`,
+        from: `"JA1 Event Team" <${process.env.SMTP_USER}>`,
         to,
         subject: `Registration Confirmed: ${eventName}`,
+        text: `You have registered for: ${eventName}`,
         html: `
-            <h2>Hi ${memberName},</h2>
+            <h2>Registration Confirmed</h2>
+            <p>Hello <b>${memberName}</b>,</p>
             <p>You have successfully registered for:</p>
             <h3>${eventName}</h3>
-            <h3>Date:${eventDate}</h3>
             <p>We look forward to seeing you! God Bless!</p>
         `,
     });

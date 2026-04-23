@@ -1,7 +1,9 @@
+export type Role = "member" | "admin" | "leader";
+
 export interface Member {
-  id?: string;
-  name: string;
-  email: string;
-  uid?: string;
-  role: "admin" | "leader" | "member";
+    id?: string;      // Firestore/API id
+    uid?: string;     // Firebase Auth uid
+    name: string;
+    email: string;
+    role: Role;
 }
