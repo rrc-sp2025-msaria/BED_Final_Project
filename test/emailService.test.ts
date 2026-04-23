@@ -15,24 +15,21 @@ describe("Email Service", () => {
 
     it("should send registration email", async () => {
         sendMailMock.mockResolvedValue(true);
-
         await emailService.sendRegistrationEmail(
             "test@hotmail.com",
             "John",
             "Worship Night"
         );
-
         expect(sendMailMock).toHaveBeenCalledWith(
             expect.objectContaining({
                 to: "test@hotmail.com",
-                subject: "Event Registration Confirmation",
+                subject: expect.stringContaining("Registration Confirmed"),
             })
         );
     });
 
     it("should throw if email fails", async () => {
         sendMailMock.mockRejectedValue(new Error("SMTP failure"));
-
         await expect(
             emailService.sendRegistrationEmail(
                 "test@hotmail.com",

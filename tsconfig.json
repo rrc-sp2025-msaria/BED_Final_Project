@@ -21,6 +21,6 @@
             "*": ["*"]
         }
     },
-    "include": ["src/**/*", "test/**/*", "config/**/*", "config", "middleware", "services"],
+    "include": ["src/**/*", "test/**/*", "config/**/*", "config", "middleware", "src/api/v1/services"],
     "exclude": ["node_modules", "dist"]
 }

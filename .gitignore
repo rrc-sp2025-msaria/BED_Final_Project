@@ -3,4 +3,5 @@ node_modules/
 dist/
 .vscode/
 .github/
+.env
 bed-final-project-391ba-firebase-adminsdk-fbsvc-d89622b7c7.json

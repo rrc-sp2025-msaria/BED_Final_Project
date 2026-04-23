@@ -1,32 +1,28 @@
 import nodemailer from "nodemailer";
 
-// Create reusable transporter
 const transporter = nodemailer.createTransport({
-    host: process.env.EMAIL_HOST,
-    port: Number(process.env.EMAIL_PORT),
+    host: process.env.SMTP_HOST,
+    port: Number(process.env.SMTP_PORT),
     secure: false,
     auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
     },
 });
 
-// Send registration confirmation email
 export const sendRegistrationEmail = async (
     to: string,
-    name: string,
-    event: string
+    memberName: string,
+    eventName: string
 ): Promise<void> => {
     await transporter.sendMail({
-        from: process.env.EMAIL_FROM,
+        from: `"Church System" <${process.env.SMTP_USER}>`,
         to,
-        subject: "Event Registration Confirmation",
-        text: `You have registered for: ${event}`,
+        subject: `Registration Confirmed: ${eventName}`,
         html: `
-            <h2>Registration Confirmed</h2>
-            <p>Hello <b>${name}</b>,</p>
+            <h2>Hi ${memberName},</h2>
             <p>You have successfully registered for:</p>
-            <h3>${event}</h3>
+            <h3>${eventName}</h3>
             <p>We look forward to seeing you!</p>
         `,
     });

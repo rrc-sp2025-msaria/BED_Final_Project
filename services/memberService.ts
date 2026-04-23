@@ -35,6 +35,5 @@ export const updateMember = async (id: string, data: Partial<Member>) => {
 };
 
 export const deleteMember = async (id: string) => {
-    await auth.deleteUser(id);
     return repo.deleteMember(id);
 };

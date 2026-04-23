@@ -4,6 +4,7 @@ export const registrationSchemas = {
     create: {
         body: Joi.object({
             name: Joi.string().required(),
+            email: Joi.string().email().required(),
             event: Joi.string().required(),
         }),
     },
