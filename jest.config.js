@@ -2,6 +2,7 @@ module.exports = {
     preset: 'ts-jest',
     testEnvironment: 'node',
     testMatch: ['**/test/**/*.test.ts'],
+    setupFilesAfterEnv: ["<rootDir>/test/jest.setup.ts"],
     moduleFileExtensions: ['ts', 'js'],
     clearMocks: true
 };

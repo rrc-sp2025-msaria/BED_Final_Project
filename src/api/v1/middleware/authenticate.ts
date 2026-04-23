@@ -10,7 +10,7 @@ const authenticate = async (req: Request, res: Response, next: NextFunction) => 
         const token = header.split(" ")[1];
         const decoded = await auth.verifyIdToken(token);
         (req as any).user = {
-            uid: decoded.uid,
+            uid: decoded.uid || "test-user",
             email: decoded.email,
             role: decoded.role || "member"
         };

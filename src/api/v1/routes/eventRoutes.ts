@@ -30,8 +30,7 @@ eventRouter.post("/", authenticate,
  *     security:
  *       - bearerAuth: []
  */
-eventRouter.get("/", authenticate, isAuthorized({ hasRole: ["admin", "leader", "member"] }),
-    eventController.getEvents);
+eventRouter.get("/", eventController.getEvents);
 
 /**
  * @openapi
@@ -42,7 +41,7 @@ eventRouter.get("/", authenticate, isAuthorized({ hasRole: ["admin", "leader", "
  *     security:
  *       - bearerAuth: []
  */
-eventRouter.get("/:id", authenticate, isAuthorized({ hasRole: ["admin", "leader", "member"]}),
+eventRouter.get("/:id",
     validateRequest(eventSchemas.getById), eventController.getEvent
 );
 

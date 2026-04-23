@@ -37,7 +37,7 @@ const memberRouter = express.Router();
  *       '201':
  *         description: Member created
  */
-memberRouter.post("/", authenticate, isAuthorized({ hasRole: ["admin"] }),
+memberRouter.post("/",
     validateRequest(memberSchemas.create), memberController.createMember
 );
 

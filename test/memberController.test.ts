@@ -17,6 +17,7 @@ describe("Member Controller", () => {
             .send({
                 name: "John",
                 email: "john@test.com",
+                password: "Password123",
                 role: "member"
             });
         expect(res.status).toBe(201);
