@@ -1,26 +1,82 @@
+import { Request, Response } from "express";
 import isAuthorized from "../src/api/v1/middleware/authorize";
+import { AuthorizationError } from "../src/api/v1/errors/errors";
 
-describe("authorize middleware", () => {
-    it("should block request without user", () => {
-        const req: any = {};
-        const res: any = {
-            status: jest.fn().mockReturnThis(),
-            json: jest.fn()
+describe("isAuthorized middleware", () => {
+    let mockRequest: Partial<Request>;
+    let mockResponse: any;
+    let nextFunction: jest.Mock;
+
+    beforeEach(() => {
+        mockRequest = {
+            params: {},
         };
-        const next = jest.fn();
-        const middleware = isAuthorized({ hasRole: ["admin"] });
-        middleware(req, res, next);
-        expect(res.status).toHaveBeenCalledWith(403);
+        mockResponse = {
+            locals: {},
+        };
+        nextFunction = jest.fn();
     });
 
-    it("should allow admin role", () => {
-        const req: any = {
-            user: { role: "admin", uid: "1" }
+    it("should call next when role is allowed", () => {
+        mockResponse.locals = {
+            uid: "u1",
+            role: "admin",
         };
-        const res: any = {};
-        const next = jest.fn();
         const middleware = isAuthorized({ hasRole: ["admin"] });
-        middleware(req, res, next);
-        expect(next).toHaveBeenCalled();
+        middleware(
+            mockRequest as Request,
+            mockResponse as Response,
+            nextFunction
+        );
+        expect(nextFunction).toHaveBeenCalledWith();
+    });
+
+    it("should throw AuthorizationError for insufficient role", () => {
+        mockResponse.locals = {
+            uid: "u1",
+            role: "user",
+        };
+        const middleware = isAuthorized({ hasRole: ["admin"] });
+        middleware(
+            mockRequest as Request,
+            mockResponse as Response,
+            nextFunction
+        );
+        expect(nextFunction).toHaveBeenCalledWith(
+            expect.any(AuthorizationError)
+        );
+    });
+
+    it("should allow same user when allowed", () => {
+        mockRequest.params = { id: "u1" };
+        mockResponse.locals = {
+            uid: "u1",
+            role: "user",
+        };
+        const middleware = isAuthorized({
+            hasRole: ["admin"],
+            allowSameUser: true,
+        });
+        middleware(
+            mockRequest as Request,
+            mockResponse as Response,
+            nextFunction
+        );
+        expect(nextFunction).toHaveBeenCalledWith();
+    });
+
+    it("should reject when role missing", () => {
+        mockResponse.locals = {
+            uid: "u1",
+        };
+        const middleware = isAuthorized({ hasRole: ["admin"] });
+        middleware(
+            mockRequest as Request,
+            mockResponse as Response,
+            nextFunction
+        );
+        expect(nextFunction).toHaveBeenCalledWith(
+            expect.any(AuthorizationError)
+        );
     });
 });
