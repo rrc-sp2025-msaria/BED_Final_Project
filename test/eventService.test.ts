@@ -12,34 +12,60 @@ describe("Event Service", () => {
         (repo.createEvent as jest.Mock).mockResolvedValue({
             id: "1",
             event: "Worship Night",
+            description: "Test",
             date: "2026-05-01",
-            description: "Test event",
             location: "Church",
         });
         const result = await eventService.createEvent({
             event: "Worship Night",
+            description: "Test",
             date: "2026-05-01",
-            description: "Test event",
             location: "Church",
         });
-        expect(result.event).toBe("Worship Night");
+        expect(result).toHaveProperty("id");
     });
 
-    it("should filter events by name", async () => {
+    it("should get all events", async () => {
         (repo.getAllEvents as jest.Mock).mockResolvedValue([
-            { event: "A" },
-            { event: "B" },
+            { id: "1", event: "Event A" },
         ]);
         const result = await eventService.getEvents();
-        expect(result.length).toBeGreaterThanOrEqual(0);
+        expect(result.length).toBe(1);
     });
 
-    it("should sort events by date", async () => {
-        (repo.getAllEvents as jest.Mock).mockResolvedValue([
-            { event: "A", date: "2026-05-02" },
-            { event: "B", date: "2026-05-01" },
-        ]);
-        const result = await eventService.getEvents();
-        expect(result[0].date).toBeDefined();
+    it("should get event by id", async () => {
+        (repo.getEventById as jest.Mock).mockResolvedValue({
+            id: "1",
+            event: "Worship Night",
+            description: "Test",
+            date: "2026-05-01",
+            location: "Church",
+        });
+        const result = await eventService.getEvent("1");
+        expect(result).toHaveProperty("id", "1");
+    });
+
+    it("should throw if event not found", async () => {
+        (repo.getEventById as jest.Mock).mockResolvedValue(null);
+        await expect(eventService.getEvent("1")).rejects.toThrow(
+            "Event not found"
+        );
+    });
+
+    it("should update event", async () => {
+        (repo.updateEvent as jest.Mock).mockResolvedValue({
+            id: "1",
+            event: "Updated Event",
+        });
+        const result = await eventService.updateEvent("1", {
+            event: "Updated Event",
+        });
+        expect(result).toHaveProperty("event", "Updated Event");
+    });
+
+    it("should delete event", async () => {
+        (repo.deleteEvent as jest.Mock).mockResolvedValue(undefined);
+        await eventService.deleteEvent("1");
+        expect(repo.deleteEvent).toHaveBeenCalledWith("1");
     });
 });

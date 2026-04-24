@@ -1,62 +1,93 @@
 import { Request, Response, NextFunction } from "express";
-import * as service from "../../../../services/eventService";
+import * as eventService from "../../../../services/eventService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
-export const createEvent = async (req: Request, res: Response, next: NextFunction) => {
+// helper to fix string | string[] issue
+const getId = (req: Request): string => {
+    const { id } = req.params;
+    if (typeof id !== "string") {throw new Error("Invalid event id")};
+    return id;
+};
+
+export const createEvent = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
     try {
-        const result = await service.createEvent(req.body);
+        const event = await eventService.createEvent(req.body);
         res.status(HTTP_STATUS.CREATED).json({
             message: "Event created",
-            data: result,
+            data: event,
         });
-    } catch (err) {
-        next(err);
+    } catch (error) {
+        next(error);
     }
 };
 
-export const getEvents = async (_req: Request, res: Response, next: NextFunction) => {
+export const getEvents = async (
+    _req: Request,
+    res: Response,
+    next: NextFunction
+) => {
     try {
-        const data = await service.getEvents();
+        const events = await eventService.getEvents();
         res.status(HTTP_STATUS.OK).json({
             message: "Events retrieved",
-            data,
+            count: events.length,
+            data: events,
         });
-    } catch (err) {
-        next(err);
+    } catch (error) {
+        next(error);
     }
 };
 
-export const getEvent = async (req: Request, res: Response, next: NextFunction) => {
+export const getEvent = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
     try {
-        const data = await service.getEvent(req.params.id as string);
+        const id = getId(req);
+        const event = await eventService.getEvent(id);
         res.status(HTTP_STATUS.OK).json({
             message: "Event retrieved",
-            data,
+            data: event,
         });
-    } catch (err) {
-        next(err);
+    } catch (error) {
+        next(error);
     }
 };
 
-export const updateEvent = async (req: Request, res: Response, next: NextFunction) => {
+export const updateEvent = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
     try {
-        const data = await service.updateEvent(req.params.id as string, req.body);
+        const id = getId(req);
+        const updated = await eventService.updateEvent(id, req.body);
         res.status(HTTP_STATUS.OK).json({
             message: "Event updated",
-            data,
+            data: updated,
         });
-    } catch (err) {
-        next(err);
+    } catch (error) {
+        next(error);
     }
 };
 
-export const deleteEvent = async (req: Request, res: Response, next: NextFunction) => {
+export const deleteEvent = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
     try {
-        await service.deleteEvent(req.params.id as string);
+        const id = getId(req);
+        await eventService.deleteEvent(id);
         res.status(HTTP_STATUS.OK).json({
             message: "Event deleted",
         });
-    } catch (err) {
-        next(err);
+    } catch (error) {
+        next(error);
     }
 };

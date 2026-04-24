@@ -11,7 +11,7 @@ export const getEvents = async () => {
 
 export const getEvent = async (id: string) => {
     const event = await repo.getEventById(id);
-    if (!event) throw new Error("Event not found");
+    if (!event) {throw new Error("Event not found")};
     return event;
 };
 
@@ -20,5 +20,5 @@ export const updateEvent = async (id: string, data: Partial<Event>) => {
 };
 
 export const deleteEvent = async (id: string) => {
-    return repo.deleteEvent(id);
+    await repo.deleteEvent(id);
 };
