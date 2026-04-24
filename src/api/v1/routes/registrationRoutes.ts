@@ -27,9 +27,9 @@ registrationRouter.post("/", authenticate,
  *     summary: Get registrations by event name
  *     tags: [Registrations]
  */
-registrationRouter.get("/event/:event", authenticate,
+registrationRouter.get("/event/:id", authenticate,
     isAuthorized({ hasRole: ["admin", "leader"] }),
-    registrationController.getRegistrationsByEvent
+    registrationController.getRegistrationsByEventId
 );
 
 /**

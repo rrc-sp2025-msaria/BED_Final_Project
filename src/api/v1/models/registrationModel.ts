@@ -2,6 +2,6 @@ export interface Registration {
   id?: string;
   name: string;
   email: string;
-  event: string;
+  eventId: string;
   registeredAt?: string;
 }

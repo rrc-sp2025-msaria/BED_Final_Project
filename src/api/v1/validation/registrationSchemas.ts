@@ -5,13 +5,13 @@ export const registrationSchemas = {
         body: Joi.object({
             name: Joi.string().required(),
             email: Joi.string().email().required(),
-            event: Joi.string().required(),
+            eventId: Joi.string().required(),
         }),
     },
 
-    getByEvent: {
+    getByEventId: {
         params: Joi.object({
-            event: Joi.string().required(),
+            id: Joi.string().required(),
         }),
     },
 

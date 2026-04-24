@@ -3,43 +3,47 @@ import { Registration } from "../models/registrationModel";
 
 const COLLECTION = "registrations";
 
+// Create
 export const createRegistration = async (data: Registration) => {
     const doc = await db.collection(COLLECTION).add(data);
-    return {
-        id: doc.id,
-        ...data,
-    };
+    return { id: doc.id, ...data };
 };
 
-export const getAllRegistrations = async () => {
+// Get all
+export const getAllRegistrations = async (): Promise<Registration[]> => {
     const snapshot = await db.collection(COLLECTION).get();
-
     return snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...(doc.data() as Registration),
+        id: doc.id, ...(doc.data() as Registration),
     }));
 };
 
-export const findRegistration = async (name: string, event: string) => {
+// Find duplicates
+export const findRegistration = async (
+    name: string,
+    eventId: string
+) => {
     const snapshot = await db
         .collection(COLLECTION)
         .where("name", "==", name)
-        .where("event", "==", event)
+        .where("eventId", "==", eventId)
         .get();
     return !snapshot.empty;
 };
 
-export const getRegistrationsByEvent = async (event: string) => {
+// Get event by id
+export const getRegistrationsByEventId = async (
+    eventId: string
+): Promise<Registration[]> => {
     const snapshot = await db
         .collection(COLLECTION)
-        .where("event", "==", event)
+        .where("eventId", "==", eventId)
         .get();
     return snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...(doc.data() as Registration),
+        id: doc.id, ...(doc.data() as Registration),
     }));
 };
 
+// Delete
 export const deleteRegistration = async (id: string) => {
     await db.collection(COLLECTION).doc(id).delete();
 };

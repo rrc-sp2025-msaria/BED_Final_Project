@@ -1,50 +1,78 @@
 import { Request, Response, NextFunction } from "express";
-import * as service from "../../../../services/registrationService";
+import * as registrationService from "../../../../services/registrationService";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
-export const register = async (req: Request, res: Response, next: NextFunction) => {
+const getId = (req: Request): string => {
+    const { id } = req.params;
+    if (typeof id !== "string") { throw new Error("Invalid id") };
+    return id;
+};
+
+export const register = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
     try {
-        const result = await service.register(req.body);
+        const registration = await registrationService.register(req.body);
         res.status(HTTP_STATUS.CREATED).json({
             message: "Registration created",
-            data: result,
+            data: registration,
         });
-    } catch (err) {
-        next(err);
+    } catch (error) {
+        next(error);
     }
 };
 
-export const getRegistrations = async (_req: Request, res: Response, next: NextFunction) => {
+export const getRegistrations = async (
+    _req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
     try {
-        const data = await service.getRegistrations();
+        const registrations = await registrationService.getRegistrations();
         res.status(HTTP_STATUS.OK).json({
             message: "Registrations retrieved",
-            data,
+            count: registrations.length,
+            data: registrations,
         });
-    } catch (err) {
-        next(err);
+    } catch (error) {
+        next(error);
     }
 };
 
-export const getRegistrationsByEvent = async (req: Request, res: Response, next: NextFunction) => {
+// Get event by id
+export const getRegistrationsByEventId = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
     try {
-        const data = await service.getRegistrationsByEvent(req.params.event as string);
+        const eventId = getId(req);
+        const result =
+            await registrationService.getRegistrationsByEventId(eventId);
         res.status(HTTP_STATUS.OK).json({
-            message: "Registrations retrieved",
-            data,
+            message: `Registrations retrieved for event ${eventId}`,
+            count: result.count,
+            data: result.data,
         });
-    } catch (err) {
-        next(err);
+    } catch (error) {
+        next(error);
     }
 };
 
-export const cancelRegistration = async (req: Request, res: Response, next: NextFunction) => {
+export const cancelRegistration = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
     try {
-        await service.cancelRegistration(req.params.id as string);
+        const id = getId(req);
+        await registrationService.cancelRegistration(id);
         res.status(HTTP_STATUS.OK).json({
             message: "Registration cancelled",
         });
-    } catch (err) {
-        next(err);
+    } catch (error) {
+        next(error);
     }
 };

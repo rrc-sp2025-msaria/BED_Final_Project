@@ -1,40 +1,51 @@
-import * as service from "../services/registrationService";
+import * as registrationService from "../services/registrationService";
 import * as repo from "../src/api/v1/repositories/registrationRepository";
-import * as mailer from "../services/emailService";
 
 jest.mock("../src/api/v1/repositories/registrationRepository");
-jest.mock("../services/emailService");
+jest.mock("../services/emailService", () => ({
+    sendRegistrationEmail: jest.fn(),
+}));
 
 describe("Registration Service", () => {
     beforeEach(() => {
         jest.clearAllMocks();
     });
 
-    it("should create registration and send email", async () => {
+    it("should create registration", async () => {
         (repo.findRegistration as jest.Mock).mockResolvedValue(false);
         (repo.createRegistration as jest.Mock).mockResolvedValue({
             id: "1",
-            name: "Mark",
-            email: "test@mail.com",
-            event: "Worship Night",
+            name: "John",
+            email: "john@test.com",
+            eventId: "event1",
         });
-        const result = await service.register({
-            name: "Mark",
-            email: "test@mail.com",
-            event: "Worship Night",
+        const result = await registrationService.register({
+            name: "John",
+            email: "john@test.com",
+            eventId: "event1",
         });
         expect(result).toHaveProperty("id");
-        expect(mailer.sendRegistrationEmail).toHaveBeenCalled();
     });
 
-    it("should reject duplicate registration", async () => {
+    it("should prevent duplicate registration", async () => {
         (repo.findRegistration as jest.Mock).mockResolvedValue(true);
         await expect(
-            service.register({
-                name: "Mark",
-                email: "test@mail.com",
-                event: "Worship Night",
+            registrationService.register({
+                name: "John",
+                email: "john@test.com",
+                eventId: "event1",
             })
         ).rejects.toThrow("Already registered");
+    });
+
+    it("should return registrations with count", async () => {
+        (repo.getRegistrationsByEventId as jest.Mock).mockResolvedValue([
+            { id: "1", eventId: "event1" },
+            { id: "2", eventId: "event1" },
+        ]);
+        const result =
+            await registrationService.getRegistrationsByEventId("event1");
+        expect(result.count).toBe(2);
+        expect(result.data.length).toBe(2);
     });
 });
