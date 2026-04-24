@@ -37,5 +37,13 @@ export const updateMember = async (id: string, data: Partial<Member>) => {
 };
 
 export const deleteMember = async (id: string) => {
+    const member = await repo.getMemberById(id);
+    if (!member) throw new Error("Member not found");
+    if (!member.uid) {throw new Error("Member UID missing")};
+
+    // delete from Firebase Auth
+    await auth.deleteUser(member.uid);
+
+    // delete from Firestore
     await repo.deleteMember(id);
 };
