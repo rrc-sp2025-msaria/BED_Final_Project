@@ -10,7 +10,7 @@ const swaggerOptions: swaggerJsdoc.Options = {
         },
         servers: [
             {
-                url: "http://localhost:3000",
+                url: "http://localhost:3000/api-docs/",
                 description: "Local development server",
             },
         ],
