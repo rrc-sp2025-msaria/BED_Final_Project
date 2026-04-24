@@ -1,21 +1,31 @@
 import * as repo from "../src/api/v1/repositories/registrationRepository";
 import { Registration } from "../src/api/v1/models/registrationModel";
 import { sendRegistrationEmail } from "./emailService";
+import * as eventRepo from "../src/api/v1/repositories/eventRepository";
 
 export const register = async (data: Registration) => {
     const exists = await repo.findRegistration(data.name, data.eventId);
     if (exists) throw new Error("Already registered");
+
+    // Fetch event details
+    const event = await eventRepo.getEventById(data.eventId);
+    if (!event) throw new Error("Event not found");
+
     const registration = await repo.createRegistration({
-        ...data, registeredAt: new Date().toISOString()
+        ...data,
+        registeredAt: new Date().toISOString(),
     });
-    // Send email
+
     try {
         await sendRegistrationEmail(
             data.email,
             data.name,
-            data.eventId
+            event.event
         );
-    } catch (error) { console.error("Email failed:", error) };
+    } catch (error) {
+        console.error("Email failed:", error);
+    }
+
     return registration;
 };
 

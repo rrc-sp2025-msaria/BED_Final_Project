@@ -17,25 +17,6 @@ jest.mock("../config/firebaseConfig", () => ({
     }),
     deleteUser: jest.fn().mockResolvedValue(true)
     },
-    db: {
-        collection: jest.fn(() => ({
-            add: jest.fn(),
-            get: jest.fn(),
-            doc: jest.fn(() => ({
-                get: jest.fn(),
-                update: jest.fn(),
-                delete: jest.fn(),
-                set: jest.fn
-            })),
-            where: jest.fn(() => ({
-                limit: jest.fn(() => ({
-                    get: jest.fn(),
-                })),
-            })),
-        })),
-        runTransaction: jest.fn(),
-        batch: jest.fn(),
-    },
 }));
 
 afterEach(() => {

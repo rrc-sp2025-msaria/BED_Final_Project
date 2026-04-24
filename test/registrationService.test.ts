@@ -1,7 +1,9 @@
 import * as registrationService from "../services/registrationService";
 import * as repo from "../src/api/v1/repositories/registrationRepository";
+import * as eventRepo from "../src/api/v1/repositories/eventRepository";
 
 jest.mock("../src/api/v1/repositories/registrationRepository");
+jest.mock("../src/api/v1/repositories/eventRepository");
 jest.mock("../services/emailService", () => ({
     sendRegistrationEmail: jest.fn(),
 }));
@@ -18,6 +20,10 @@ describe("Registration Service", () => {
             name: "John",
             email: "john@test.com",
             eventId: "event1",
+        });
+        (eventRepo.getEventById as jest.Mock).mockResolvedValue({
+            id: "event1",
+            event: "Worship Night",
         });
         const result = await registrationService.register({
             name: "John",

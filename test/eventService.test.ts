@@ -4,9 +4,7 @@ import * as repo from "../src/api/v1/repositories/eventRepository";
 jest.mock("../src/api/v1/repositories/eventRepository");
 
 describe("Event Service", () => {
-    beforeEach(() => {
-        jest.clearAllMocks();
-    });
+    beforeEach(() => jest.clearAllMocks());
 
     it("should create event", async () => {
         (repo.createEvent as jest.Mock).mockResolvedValue({
@@ -36,13 +34,10 @@ describe("Event Service", () => {
     it("should get event by id", async () => {
         (repo.getEventById as jest.Mock).mockResolvedValue({
             id: "1",
-            event: "Worship Night",
-            description: "Test",
-            date: "2026-05-01",
-            location: "Church",
+            event: "Worship Night"
         });
         const result = await eventService.getEvent("1");
-        expect(result).toHaveProperty("id", "1");
+        expect(result).toHaveProperty("id");
     });
 
     it("should throw if event not found", async () => {

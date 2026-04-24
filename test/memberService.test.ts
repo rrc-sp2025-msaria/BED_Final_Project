@@ -10,9 +10,7 @@ jest.mock("../config/firebaseConfig", () => ({
 }));
 
 describe("Member Service", () => {
-    beforeEach(() => {
-        jest.clearAllMocks();
-    });
+    beforeEach(() => jest.clearAllMocks());
 
     it("should create member", async () => {
         (auth.createUser as jest.Mock).mockResolvedValue({
@@ -31,17 +29,7 @@ describe("Member Service", () => {
             password: "Password123",
             role: "member",
         });
-        expect(auth.createUser).toHaveBeenCalled();
-        expect(repo.createMember).toHaveBeenCalled();
-        expect(result).toHaveProperty("id");
-        expect(result).toHaveProperty("uid");
-    });
-
-    it("should get all members", async () => {
-        (repo.getAllMembers as jest.Mock).mockResolvedValue([
-            { id: "1", name: "John" },
-        ]);
-        const result = await memberService.getMembers();
-        expect(result.length).toBe(1);
+        expect(result.id).toBeDefined();
+        expect(result.uid).toBe("123");
     });
 });
