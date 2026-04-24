@@ -22,9 +22,9 @@ registrationRouter.post("/", authenticate,
 
 /**
  * @openapi
- * /registrations/event/{event}:
+ * /registrations/event/{id}:
  *   get:
- *     summary: Get registrations by event name
+ *     summary: Get registrations by event id
  *     tags: [Registrations]
  */
 registrationRouter.get("/event/:id", authenticate,
